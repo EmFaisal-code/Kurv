@@ -1,0 +1,17 @@
+﻿[workspace]
+resolver = "2"
+members = [
+    "crates/kurv-core",
+    "crates/kurv-server",
+    "crates/kurv-installer",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Kurv"]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

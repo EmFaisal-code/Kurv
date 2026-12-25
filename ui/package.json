@@ -1,0 +1,13 @@
+﻿{
+  "name": "kurv-ui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c ./tailwind.config.cjs -i ./src/styles/main.css -o ./dist/styles.css --minify",
+    "build:assets": "node ./scripts/copy-dist.mjs",
+    "build": "npm run build:css && npm run build:assets"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

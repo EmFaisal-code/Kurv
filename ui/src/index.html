@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurv</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div id="gf-root" class="gf-backdrop flex h-full w-full" data-theme="glazzed" data-page="curve" data-sidebar-mode="fixed">
+    <div id="gf-wallpaper-layer" class="gf-wallpaper-layer pointer-events-none absolute inset-0 z-0 opacity-0"></div>
+    <div class="gf-glow-teal"></div>
+    <div class="gf-glow-blue"></div>
+    <div class="gf-glow-crimson"></div>
+
+    <!-- Left-edge hover trigger when Sidebar Mode = Hover Drawer -->
+    <div id="gf-rail-hover-edge" class="gf-rail-hover-edge" aria-hidden="true"
+      title="Hover to open sidebar · Scroll to switch page">
+      <span></span>
+    </div>
+
+    <!-- Frosted Instrument Sidebar Rail (42px) -->
+    <aside id="gf-sidebar" class="gf-rail relative z-10 flex h-full w-[42px] shrink-0 flex-col items-center py-2 px-1"
+      title="Scroll wheel to switch page">
+      <div
+        class="gf-btn-primary flex h-[24px] w-[28px] shrink-0 items-center justify-center rounded-[5px] text-[8.5px] font-bold tracking-tight">
+        Kurv
+      </div>
+      <div class="my-2 h-px w-[28px] shrink-0 bg-white/10"></div>
+
+      <nav id="gf-sidebar-nav" class="gf-scroll-invisible relative flex w-full flex-1 flex-col items-center space-y-1 overflow-y-auto"
+        aria-label="Primary pages">
+        <div id="gf-nav-indicator" aria-hidden="true"
+          class="gf-nav-indicator pointer-events-none absolute left-0 right-0 top-0 rounded-[6px]"></div>
+
+        <button data-nav="curve" aria-label="Curve Editor"
+          class="gf-rail-btn gf-nav-active relative z-10 flex h-[40px] w-full cursor-pointer flex-col items-center justify-center text-white"
+          title="Bezier Curve Editor">
+          <svg viewBox="0 0 16 16" class="h-[13px] w-[13px]" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round">
+            <path d="M2.5 12.5 C6.5 12.5 9.5 3.5 13.5 3.5" />
+          </svg>
+          <span class="gf-rail-label mt-0.5 text-[7.5px] font-semibold leading-none">Curve</span>
+        </button>
+
+        <button data-nav="param" aria-label="Parametric Engine"
+          class="gf-rail-btn relative z-10 flex h-[40px] w-full cursor-pointer flex-col items-center justify-center text-[#94A3B8] hover:text-white"
+          title="Parametric Engine">
+          <svg viewBox="0 0 16 16" class="h-[12px] w-[12px]" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round">
+            <path d="M2.5 4.5 H13.5 M2.5 8 H10.5 M2.5 11.5 H13.5" />
+          </svg>
+          <span class="gf-rail-label mt-0.5 text-[7.5px] leading-none">Param</span>
+        </button>
+
+        <button data-nav="presets" aria-label="Preset Library"
+          class="gf-rail-btn relative z-10 flex h-[40px] w-full cursor-pointer flex-col items-center justify-center text-[#94A3B8] hover:text-white"
+          title="Preset Library">
+          <svg viewBox="0 0 16 16" class="h-[12px] w-[12px]" fill="none" stroke="currentColor" stroke-width="1.4"
+            stroke-linejoin="round">
+            <path d="M8 2 L9.8 5.7 L13.9 6.3 L10.9 9.2 L11.6 13.3 L8 11.4 L4.4 13.3 L5.1 9.2 L2.1 6.3 L6.2 5.7 Z" />
+          </svg>
+          <span class="gf-rail-label mt-0.5 text-[7.5px] leading-none">Presets</span>
+        </button>
+
+        <button data-nav="config" aria-label="Settings"
+          class="gf-rail-btn relative z-10 flex h-[40px] w-full cursor-pointer flex-col items-center justify-center text-[#94A3B8] hover:text-white"
+          title="Settings &amp; Engine">
+          <span id="nav-update-dot" aria-hidden="true" class="hidden absolute right-[5px] top-[5px] h-[5px] w-[5px] rounded-full bg-[#38BDF8]"></span>
+          <svg viewBox="0 0 16 16" class="h-[12px] w-[12px]" fill="none" stroke="currentColor" stroke-width="1.4"
+            stroke-linecap="round">
+            <circle cx="8" cy="8" r="2.6" />
+            <path
+              d="M8 1.8 V3.3 M8 12.7 V14.2 M1.8 8 H3.3 M12.7 8 H14.2 M3.6 3.6 L4.7 4.7 M11.3 11.3 L12.4 12.4 M12.4 3.6 L11.3 4.7 M4.7 11.3 L3.6 12.4" />
+          </svg>
+          <span class="gf-rail-label mt-0.5 text-[7.5px] leading-none">Config</span>
+        </button>
+
+        <div class="my-1 h-px w-[24px] bg-white/10"></div>
+
+        <button data-nav="rigs" aria-label="Motion Lab"
+          class="gf-rail-btn relative z-10 flex h-[40px] w-full cursor-pointer flex-col items-center justify-center text-[#94A3B8] hover:text-white"
+          title="Motion Lab · 149 Kinetic Rigs">
+          <svg viewBox="0 0 16 16" class="h-[12px] w-[12px]" fill="none" stroke="currentColor" stroke-width="1.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M5.5 3 C4 3 4 4.8 4 6.2 C4 7.2 3 8 2.2 8 C3 8 4 8.8 4 9.8 C4 11.2 4 13 5.5 13 M10.5 3 C12 3 12 4.8 12 6.2 C12 7.2 13 8 13.8 8 C13 8 12 8.8 12 9.8 C12 11.2 12 13 10.5 13" />
+          </svg>
+          <span class="gf-rail-label mt-0.5 text-[7.5px] leading-none">Lab</span>
+        </button>
+
+        <button id="nav-btn-rel" data-nav="rel" aria-label="Clip Motion"
+          class="gf-rail-btn relative z-10 hidden h-[40px] w-full cursor-pointer flex-col items-center justify-center text-[#94A3B8] hover:text-white"
+          title="Relative Clip Motion Presets (Schwi v2 Linked)">
+          <span aria-hidden="true" class="absolute right-[5px] top-[5px] h-[4px] w-[4px] rounded-full bg-[#34D399]"></span>
+          <svg viewBox="0 0 16 16" class="h-[12px] w-[12px]" fill="none" stroke="currentColor" stroke-width="1.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4" width="7" height="7" rx="1.2" opacity="0.5" stroke-dasharray="1.8 1.5" />
+            <rect x="5.5" y="5" width="8" height="7.5" rx="1.2" />
+            <circle cx="9.5" cy="8.75" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="gf-rail-label mt-0.5 text-[7.5px] leading-none">Clips</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Isolated Schwi Link + Undo/Redo -->
+      <div class="mt-auto flex w-full shrink-0 flex-col items-center gap-1.5 border-t border-white/10 pt-2">
+        <button id="gf-schwi-link-btn" type="button" aria-label="Schwi v2 Bridge"
+          class="gf-schwi-pill" title="Schwi v2 Bridge Standby · Click to open Schwi v2">
+          <span class="gf-schwi-dot" aria-hidden="true"></span>
+          <span class="gf-schwi-txt">S2</span>
+        </button>
+        <div class="gf-glass-inset flex h-[20px] w-[32px] items-center justify-around rounded-[3px]">
+          <button id="btn-undo" aria-label="Undo"
+            class="cursor-pointer p-0.5 text-[#CBD5E1] hover:text-white disabled:opacity-30" title="Undo (Ctrl+Z)">
+            <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.35"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 3 L2 5.5 L4.5 8" />
+              <path d="M2 5.5 H7.8 C9.4 5.5 10 6.5 10 8" />
+            </svg>
+          </button>
+          <button id="btn-redo" aria-label="Redo"
+            class="cursor-pointer p-0.5 text-[#CBD5E1] hover:text-white disabled:opacity-30" title="Redo (Ctrl+Y)">
+            <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.35"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7.5 3 L10 5.5 L7.5 8" />
+              <path d="M10 5.5 H4.2 C2.6 5.5 2 6.5 2 8" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Zero-Scroll Workspace -->
+    <main class="relative z-10 flex h-full flex-1 min-w-0 flex-col overflow-hidden p-2">
+      <!-- Slim Update Available Notification Bar -->
+      <div id="update-banner"
+        class="gf-glass-card mb-1.5 hidden shrink-0 items-center justify-between gap-1.5 rounded-[4px] border-[#38BDF8]/45 px-2 py-1">
+        <div class="flex min-w-0 items-center gap-1.5">
+          <span class="h-[6px] w-[6px] shrink-0 rounded-full bg-[#38BDF8]" aria-hidden="true"></span>
+          <span id="update-banner-text" class="truncate text-[9px] font-semibold text-white">Update tersedia</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-1">
+          <button id="btn-banner-update" type="button"
+            class="gf-btn-primary cursor-pointer rounded-[3px] px-2 py-[2px] text-[8.5px] font-semibold">Update</button>
+          <button id="btn-banner-dismiss" type="button" aria-label="Tutup notifikasi update"
+            class="cursor-pointer px-1 text-[10px] leading-none text-[#94A3B8] hover:text-white">×</button>
+        </div>
+      </div>
+      <div class="gf-wide-split flex flex-1 min-h-0 w-full flex-col overflow-hidden">
+        <!-- Left/Main Active Page Container -->
+        <div class="gf-wide-left-pane flex h-full w-full flex-col overflow-hidden">
+
+          <!-- PAGE 1: BEZIER CURVE EDITOR -->
+          <section id="page-curve" class="flex h-full flex-col overflow-hidden">
+            <!-- Top Context Header -->
+            <header class="mb-1.5 flex h-[28px] shrink-0 items-center">
+              <button id="btn-css-popover"
+                class="gf-glass-card mr-1.5 flex h-full flex-1 cursor-pointer items-center justify-between rounded-[4px] px-2 text-left hover:border-white/30 transition"
+                title="Switch curve engine or import CSS cubic-bezier">
+                <span class="flex items-center">
+                  <span id="engine-dot" class="mr-1.5 h-[6px] w-[6px] rounded-full bg-[#2589FF]"></span>
+                  <span id="engine-label" class="text-[10.5px] font-semibold text-white">Bezier</span>
+                </span>
+                <svg viewBox="0 0 10 6" class="h-[5px] w-[8px] text-[#94A3B8]" fill="none" stroke="currentColor"
+                  stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 1 L5 5 L9 1" />
+                </svg>
+              </button>
+
+              <div class="gf-glass-inset flex h-full w-[72px] shrink-0 overflow-hidden rounded-[4px] p-[1px]">
+                <button id="btn-mode-val"
+                  class="gf-btn-active flex-1 cursor-pointer rounded-[3px] text-[9.5px] transition"
+                  title="Value Graph">Val</button>
+                <button id="btn-mode-spd"
+                  class="flex-1 cursor-pointer rounded-[3px] text-[9.5px] text-[#94A3B8] hover:text-white transition"
+                  title="Speed Graph">Spd</button>
+              </div>
+            </header>
+
+            <!-- Engine Switcher & CSS Import Popover -->
+            <div id="css-popover" class="gf-glass-card mb-1.5 hidden shrink-0 flex-col rounded-[4px] p-2">
+              <div class="mb-2 flex items-center rounded-[6px] border border-white/15 bg-white/[0.06] p-[1px]">
+                <button id="btn-engine-bezier"
+                  class="flex-1 cursor-pointer rounded-[2px] bg-[#2589FF] py-[3px] text-[9px] font-semibold text-white transition">Bezier
+                  (2 Keys)</button>
+                <button id="btn-engine-custom"
+                  class="ml-[2px] flex-1 cursor-pointer rounded-[2px] py-[3px] text-[9px] font-semibold text-[#94A3B8] hover:text-white transition">Custom
+                  (Multi-Key)</button>
+              </div>
+              <div class="mb-1.5 flex items-center justify-between">
+                <span class="text-[9px] font-semibold text-[#CBD5E1]">CSS cubic-bezier coordinates</span>
+                <button id="btn-copy-css"
+                  class="cursor-pointer rounded-[3px] border border-white/15 px-1.5 py-0.5 text-[8.5px] font-semibold text-[#CBD5E1] hover:border-white/35 hover:text-white">Copy</button>
+              </div>
+              <div class="flex items-center">
+                <input id="input-css" type="text" placeholder="0.42, 0.00, 0.58, 1.00"
+                  class="gf-glass-inset font-mono-gf mr-1 flex-1 rounded-[3px] px-1.5 py-1 text-[9.5px] text-white outline-none focus:border-[#2589FF]" />
+                <button id="btn-import-css"
+                  class="gf-btn-primary cursor-pointer rounded-[3px] px-2.5 py-1 text-[9px] font-semibold">Set</button>
+              </div>
+            </div>
+
+            <!-- Custom Multi-Key Segment Focus Bar -->
+            <div id="custom-focus-bar" class="mb-1 hidden h-[20px] shrink-0 items-center justify-between">
+              <div id="custom-seg-list" class="gf-seg-scroll flex flex-1 items-center pr-1"></div>
+              <div class="flex shrink-0 items-center">
+                <button id="btn-custom-add"
+                  class="gf-glass-card mr-1 flex h-[18px] w-[18px] cursor-pointer items-center justify-center rounded-[3px] text-[#38BDF8] hover:border-white/30 hover:text-white transition"
+                  title="Add / Split Keyframe Node">
+                  <svg viewBox="0 0 12 12" class="h-[9px] w-[9px]" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round">
+                    <path d="M6 2 V10 M2 6 H10" />
+                  </svg>
+                </button>
+                <button id="btn-custom-del"
+                  class="gf-glass-card flex h-[18px] w-[18px] cursor-pointer items-center justify-center rounded-[3px] text-[#F87171] hover:border-white/30 hover:text-white transition"
+                  title="Remove Selected Interior Node">
+                  <svg viewBox="0 0 12 12" class="h-[9px] w-[9px]" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round">
+                    <path d="M2.5 6 H9.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Graph Canvas (1:1 Aspect Square Viewport) -->
+            <div id="curve-graph-slot" class="mb-1.5 flex flex-1 min-h-[120px] w-full items-center justify-center overflow-hidden">
+              <div id="curve-graph-box" class="gf-glass-inset relative h-full w-full overflow-hidden rounded-[4px]">
+              <!-- Corner Micro-Actions (Unified 1.3px Vector Icons) -->
+              <div class="pointer-events-none absolute top-1.5 right-1.5 z-10 flex items-center justify-end">
+                <div class="pointer-events-auto flex items-center">
+                  <button id="btn-val-lock" aria-label="Lock Value Y Bounds"
+                    class="gf-glass-chip mr-1 hidden h-[18px] cursor-pointer items-center justify-center px-1.5 text-[8.5px] font-semibold text-[#E2E8F0] hover:text-white"
+                    title="Lock handles within y = 0..1"></button>
+                  <button id="btn-speed-lock" aria-label="Lock Speed Baseline"
+                    class="gf-glass-chip mr-1 hidden h-[18px] cursor-pointer items-center justify-center px-1.5 text-[8.5px] font-semibold text-[#E2E8F0] hover:text-white"
+                    title="Lock Out/In to bottom baseline (y = 0)"></button>
+                  <button id="btn-read-ae" aria-label="Read from AE"
+                    class="gf-glass-chip mr-1 flex h-[18px] cursor-pointer items-center justify-center px-1.5 text-[8.5px] font-semibold text-[#E2E8F0] hover:text-white"
+                    title="Read easing from selected After Effects keyframes">
+                    <svg viewBox="0 0 12 12" class="mr-0.5 h-[9px] w-[9px]" fill="none" stroke="currentColor"
+                      stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9.5 2.5 L3.5 8.5 M3.5 4.5 V8.5 H7.5" />
+                    </svg>
+                    <span>Read</span>
+                  </button>
+                  <button id="btn-invert" aria-label="Invert Time"
+                    class="gf-glass-chip mr-1 flex h-[18px] w-[20px] cursor-pointer items-center justify-center text-[#E2E8F0] hover:text-white"
+                    title="Invert Time (Left ↔ Right)">
+                    <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor"
+                      stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1.5 4 H10.5 M8.5 2 L10.5 4 L8.5 6 M10.5 8 H1.5 M3.5 6 L1.5 8 L3.5 10" />
+                    </svg>
+                  </button>
+                  <button id="btn-flip-speed" aria-label="Flip Speed Profile"
+                    class="gf-glass-chip mr-1 flex h-[18px] w-[20px] cursor-pointer items-center justify-center text-[#E2E8F0] hover:text-white"
+                    title="Invert Speed (Mountain ^ ↔ Valley U)">
+                    <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor"
+                      stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3.5 10.5 V1.5 M1.5 3.5 L3.5 1.5 L5.5 3.5 M8.5 1.5 V10.5 M6.5 8.5 L8.5 10.5 L10.5 8.5" />
+                    </svg>
+                  </button>
+                  <button id="btn-reset-curve" aria-label="Reset Curve"
+                    class="gf-glass-chip flex h-[18px] w-[20px] cursor-pointer items-center justify-center text-[#E2E8F0] hover:text-white"
+                    title="Reset to Default Ease">
+                    <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor"
+                      stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9.5 4.2 A4 4 0 1 0 10 7.2" />
+                      <path d="M9.8 1.8 V4.4 H7.2" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <svg id="curve-svg" viewBox="0 0 220 216"
+                class="absolute top-0 left-0 h-full w-full cursor-grab active:cursor-grabbing touch-none">
+                <defs>
+                  <linearGradient id="grad-val" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2589FF" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#2589FF" stop-opacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="grad-spd" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5CE052" stop-opacity="0.30" />
+                    <stop offset="100%" stop-color="#5CE052" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <g id="svg-grid"></g>
+                <path id="svg-ghost" fill="none" stroke="#5CE052" stroke-opacity="0.48" stroke-width="1.2"
+                  stroke-dasharray="3 2" />
+                <path id="svg-area" stroke="none" />
+                <path id="svg-curve" fill="none" stroke="#2589FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                <line id="svg-playhead-line" x1="110" y1="26" x2="110" y2="198" stroke="#38BDF8" stroke-opacity="0.55"
+                  stroke-width="1" />
+                <circle id="svg-playhead-knob" cx="110" cy="26" r="3" fill="#38BDF8" stroke="#ffffff"
+                  stroke-width="0.9" />
+                <g id="svg-custom-layer"></g>
+                <g id="svg-handles">
+                  <line id="handle-line-1" x1="22" y1="198" x2="90" y2="198" stroke="#FFFFFF" stroke-opacity="0.55"
+                    stroke-width="1" />
+                  <line id="handle-line-2" x1="208" y1="26" x2="134" y2="26" stroke="#FFFFFF" stroke-opacity="0.55"
+                    stroke-width="1" />
+                  <rect id="anchor-0" x="19" y="195" width="6" height="6" rx="1" fill="#0F172A" stroke="#FFFFFF"
+                    stroke-width="1.2" />
+                  <rect id="anchor-1" x="205" y="23" width="6" height="6" rx="1" fill="#0F172A" stroke="#FFFFFF"
+                    stroke-width="1.2" />
+                  <circle id="cp-1" cx="90" cy="198" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"
+                    class="cursor-grab active:cursor-grabbing" />
+                  <circle id="cp-2" cx="134" cy="26" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"
+                    class="cursor-grab active:cursor-grabbing" />
+                </g>
+              </svg>
+
+              <!-- Floating Tabular HUD Tooltip -->
+              <div id="handle-hud"
+                class="pointer-events-none absolute bottom-1.5 right-2 rounded-[3px] bg-[#2589FF]/95 px-1.5 py-[1px] font-mono-gf text-[8.5px] font-bold text-white shadow">
+                42% · 58%
+              </div>
+              </div>
+            </div>
+
+            <!-- Playable Motion Preview Bar -->
+            <div class="gf-wide-hide gf-glass-card mb-1.5 flex h-[24px] shrink-0 items-center rounded-[4px] px-1">
+              <button id="btn-play-motion" aria-label="Preview curve motion"
+                class="gf-btn-primary mr-2 flex h-[18px] w-[20px] shrink-0 cursor-pointer items-center justify-center rounded-[3px]"
+                title="Preview Curve Motion (1.0s)">
+                <svg id="icon-play-motion" viewBox="0 0 10 10" class="h-[8px] w-[8px]" fill="currentColor">
+                  <path d="M2 1.5 L8.5 5 L2 8.5 Z" />
+                </svg>
+              </button>
+              <div class="relative flex h-[4px] flex-1 items-center rounded-full bg-white/15">
+                <div id="motion-fill" class="h-full rounded-full bg-[#2589FF]" style="width: 0%"></div>
+                <div id="motion-ball"
+                  class="absolute top-1/2 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-[#2589FF] bg-white shadow"
+                  style="left: 0%"></div>
+              </div>
+              <span class="font-mono-gf ml-1 w-[28px] text-right text-[8.5px] text-[#94A3B8]">1.0s</span>
+            </div>
+
+            <!-- Dual Split AE-Native Parameter Cards (Scrubbable, tabular-nums, calm sentence case) -->
+            <div class="gf-wide-hide mb-1.5 flex h-[44px] shrink-0 items-stretch">
+              <div id="card-out-scrub" data-scrub="out"
+                class="gf-glass-card gf-scrub-card mr-1 flex flex-1 flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Drag vertically or scroll to adjust Out Influence (%)">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8.5px] font-semibold text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>Out
+                  </span>
+                  <span class="font-mono-gf text-[7.5px] text-[#64748B]">⇅</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <div class="flex items-baseline tabular-nums-gf">
+                    <input id="input-out-inf" aria-label="Out influence percentage" type="text" inputmode="numeric"
+                      value="42" class="w-[26px] bg-transparent text-[14px] font-light text-white outline-none" />
+                    <span class="text-[11px] font-light text-[#CBD5E1]">%</span>
+                  </div>
+                  <span id="readout-out-y" class="font-mono-gf text-[8.5px] text-[#94A3B8]">y 0.00</span>
+                </div>
+              </div>
+
+              <div id="card-in-scrub" data-scrub="in"
+                class="gf-glass-card gf-scrub-card mr-1 flex flex-1 flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Drag vertically or scroll to adjust In Influence (%)">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8.5px] font-semibold text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>In
+                  </span>
+                  <span class="font-mono-gf text-[7.5px] text-[#64748B]">⇅</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <div class="flex items-baseline tabular-nums-gf">
+                    <input id="input-in-inf" aria-label="In influence percentage" type="text" inputmode="numeric"
+                      value="58" class="w-[26px] bg-transparent text-[14px] font-light text-white outline-none" />
+                    <span class="text-[11px] font-light text-[#CBD5E1]">%</span>
+                  </div>
+                  <span id="readout-in-y" class="font-mono-gf text-[8.5px] text-[#94A3B8]">y 1.00</span>
+                </div>
+              </div>
+
+              <button id="btn-quick-save" aria-label="Save preset"
+                class="gf-glass-card flex w-[24px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#F5B82E] hover:border-[#F5B82E]/60 transition"
+                title="Save active curve as Preset">
+                <svg viewBox="0 0 16 16" class="h-[11px] w-[11px]" fill="currentColor">
+                  <path
+                    d="M8 1.5 L9.9 5.5 L14.3 6.1 L11.1 9.2 L11.9 13.6 L8 11.5 L4.1 13.6 L4.9 9.2 L1.7 6.1 L6.1 5.5 Z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Context Info Line -->
+            <div id="status-line" class="gf-wide-hide font-mono-gf mb-1.5 truncate px-0.5 text-[8.5px] text-[#94A3B8]">
+              cubic-bezier(0.42, 0.00, 0.58, 1.00)
+            </div>
+
+            <!-- Sticky Bottom Commit Bar -->
+            <footer class="flex h-[34px] shrink-0 items-center">
+              <div class="gf-glass-inset mr-1 flex h-full w-[62px] shrink-0 overflow-hidden rounded-[4px]">
+                <button data-dir="out" aria-label="Ease Out"
+                  class="dir-btn flex flex-1 cursor-pointer items-center justify-center text-[#94A3B8] hover:text-white transition"
+                  title="Ease Out (Start Key)">
+                  <svg viewBox="0 0 14 10" class="h-[10px] w-[13px]">
+                    <circle cx="3" cy="5" r="1.7" fill="currentColor" />
+                    <path d="M5 5 H12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                    <path d="M9.5 2.5 L12 5 L9.5 7.5" fill="none" stroke="currentColor" stroke-width="1.3"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button data-dir="both" aria-label="Ease Both"
+                  class="dir-btn flex flex-1 cursor-pointer items-center justify-center bg-white/15 text-white border-x border-white/15 transition"
+                  title="Ease Both (Start &amp; End)">
+                  <svg viewBox="0 0 14 10" class="h-[10px] w-[13px]">
+                    <path d="M2 8 C5.5 8 8.5 2 12 2" fill="none" stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round" />
+                    <circle cx="2" cy="8" r="1.3" fill="currentColor" />
+                    <circle cx="12" cy="2" r="1.3" fill="currentColor" />
+                  </svg>
+                </button>
+                <button data-dir="in" aria-label="Ease In"
+                  class="dir-btn flex flex-1 cursor-pointer items-center justify-center text-[#94A3B8] hover:text-white transition"
+                  title="Ease In (End Key)">
+                  <svg viewBox="0 0 14 10" class="h-[10px] w-[13px]">
+                    <circle cx="11" cy="5" r="1.7" fill="currentColor" />
+                    <path d="M2 5 H9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                    <path d="M4.5 2.5 L2 5 L4.5 7.5" fill="none" stroke="currentColor" stroke-width="1.3"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <button id="btn-apply"
+                class="gf-btn-primary mr-1 flex h-full flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[10.5px] font-semibold tracking-wide transition"
+                title="Apply Curve (Ctrl=Both · Alt=Out · Shift=In)">
+                Apply Ease
+              </button>
+              <button id="btn-clear-expr" aria-label="Normalize keyframes to Linear"
+                class="gf-glass-inset flex h-full w-[28px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border-[#EF4444]/65 text-[#EF4444] hover:bg-[#EF4444]/15 transition"
+                title="Normalize selected AE keyframes to Linear (remove ease &amp; expressions)">
+                <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round">
+                  <path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" />
+                </svg>
+              </button>
+            </footer>
+          </section>
+
+          <!-- PAGE 2: PRESETS LIBRARY (ONLY SCROLLABLE VIEWPORT) -->
+          <section id="page-presets" class="hidden h-full flex-col overflow-hidden">
+            <div class="mb-1.5 flex h-[28px] shrink-0 items-center">
+              <div class="gf-glass-inset mr-1 flex h-full flex-1 min-w-0 items-center rounded-[4px] px-2">
+                <svg viewBox="0 0 14 14" class="mr-1.5 h-[11px] w-[11px] shrink-0 text-[#94A3B8]" fill="none"
+                  stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <circle cx="6" cy="6" r="4" />
+                  <path d="M9 9 L12.5 12.5" />
+                </svg>
+                <input id="input-search-presets" aria-label="Search presets" type="text" placeholder="Search..."
+                  class="w-full min-w-0 bg-transparent text-[9.5px] text-white placeholder-[#94A3B8] outline-none" />
+              </div>
+              <button id="btn-import-presets" aria-label="Import presets"
+                class="gf-glass-card mr-1 flex h-full w-[26px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#CBD5E1] hover:text-white hover:border-[#2589FF] transition"
+                title="Import Presets (.gfpresets, .flow, .json)">
+                <svg viewBox="0 0 14 14" class="h-[11px] w-[11px]" fill="none" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 2 V9 M4.5 6.5 L7 9 L9.5 6.5" />
+                  <path d="M2.5 10.5 V11.8 H11.5 V10.5" />
+                </svg>
+              </button>
+              <button id="btn-export-presets" aria-label="Export presets"
+                class="gf-glass-card mr-1 flex h-full w-[26px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#CBD5E1] hover:text-white hover:border-[#2589FF] transition"
+                title="Export Presets (.gfpresets)">
+                <svg viewBox="0 0 14 14" class="h-[11px] w-[11px]" fill="none" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 9 V2 M4.5 4.5 L7 2 L9.5 4.5" />
+                  <path d="M2.5 10.5 V11.8 H11.5 V10.5" />
+                </svg>
+              </button>
+              <button id="btn-add-preset-open" aria-label="Add new preset"
+                class="gf-glass-card flex h-full w-[26px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-white hover:border-[#2589FF] transition"
+                title="Save current curve as Preset">
+                <svg viewBox="0 0 12 12" class="h-[11px] w-[11px]" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round">
+                  <path d="M6 2 V10 M2 6 H10" />
+                </svg>
+              </button>
+              <input id="input-import-presets" type="file" accept=".gfpresets,.flow,.json" multiple class="hidden" />
+            </div>
+
+            <!-- Quick New Preset Form -->
+            <div id="add-preset-form" class="gf-glass-card mb-1.5 hidden shrink-0 items-center rounded-[4px] p-1.5">
+              <input id="input-new-preset-name" type="text" placeholder="Preset name..."
+                class="gf-glass-inset mr-1 flex-1 rounded-[3px] px-1.5 py-1 text-[9.5px] text-white outline-none focus:border-[#2589FF]" />
+              <button id="btn-save-preset-confirm"
+                class="gf-btn-primary mr-1 cursor-pointer rounded-[3px] px-2 py-1 text-[9px] font-semibold">Save</button>
+              <button id="btn-save-preset-cancel" aria-label="Cancel"
+                class="cursor-pointer px-1.5 py-1 text-[10px] text-[#94A3B8] hover:text-white">×</button>
+            </div>
+
+            <!-- Category Quick Pills + Tile Zoom -->
+            <div class="mb-1 flex h-[22px] shrink-0 items-center">
+              <button data-ptab="all"
+                class="ptab-btn gf-btn-active mr-1 flex-1 h-full cursor-pointer rounded-[3px] text-[9px]">All</button>
+              <button data-ptab="fav"
+                class="ptab-btn gf-glass-inset mr-1 flex-1 h-full cursor-pointer rounded-[3px] text-[9px] text-[#CBD5E1] hover:text-white">Fav</button>
+              <button data-ptab="mine"
+                class="ptab-btn gf-glass-inset mr-1 flex-1 h-full cursor-pointer rounded-[3px] text-[9px] text-[#CBD5E1] hover:text-white">Mine</button>
+              <div class="gf-glass-inset flex h-full shrink-0 items-center rounded-[3px] px-0.5"
+                title="Zoom preset tiles (Ctrl + Scroll)">
+                <button id="btn-preset-zoom-out" aria-label="Zoom out presets"
+                  class="flex h-full w-[18px] cursor-pointer items-center justify-center text-[11px] font-bold text-[#94A3B8] hover:text-white">−</button>
+                <span class="mx-0.5 h-[10px] w-[1px] bg-white/10"></span>
+                <button id="btn-preset-zoom-in" aria-label="Zoom in presets"
+                  class="flex h-full w-[18px] cursor-pointer items-center justify-center text-[11px] font-bold text-[#94A3B8] hover:text-white">+</button>
+              </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="gf-glass-inset mb-1.5 flex h-[22px] shrink-0 items-center justify-between rounded-[3px] px-2">
+              <span class="mr-1.5 text-[8.5px] text-[#94A3B8]">Category</span>
+              <div class="relative flex flex-1 items-center justify-end">
+                <select id="select-preset-category" aria-label="Filter presets by category"
+                  class="gf-select w-full cursor-pointer text-right text-[9px] font-semibold text-white">
+                  <option value="" class="bg-[#101725]">All Categories</option>
+                </select>
+                <svg viewBox="0 0 10 6" class="pointer-events-none absolute right-0 h-[5px] w-[8px] text-[#94A3B8]"
+                  fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <path d="M1 1 L5 5 L9 1" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Scrollable Compact Tile Grid -->
+            <div id="preset-grid"
+              class="gf-glass-card gf-preset-grid gf-scroll-invisible mb-1.5 flex-1 min-h-0 overflow-y-auto rounded-[4px] p-1.5">
+            </div>
+
+            <button id="btn-apply-preset"
+              class="gf-btn-primary flex h-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[10px] font-semibold tracking-wide transition">
+              Apply Preset
+            </button>
+          </section>
+
+          <!-- PAGE 3: CONFIG / SETTINGS -->
+          <section id="page-config" class="hidden h-full flex-col overflow-hidden">
+            <div class="gf-scroll-invisible flex-1 min-h-0 overflow-y-auto overflow-x-hidden space-y-1.5">
+              <h2 class="text-[12px] font-semibold text-white">Settings &amp; AE Engine</h2>
+
+              <label
+                class="gf-glass-card flex h-[30px] cursor-pointer items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#CBD5E1]">Auto-Apply on Release</span>
+                <span class="gf-switch">
+                  <input id="cfg-auto-apply" type="checkbox" />
+                  <span class="gf-switch-track"></span>
+                </span>
+              </label>
+
+              <label
+                class="gf-glass-card flex h-[30px] cursor-pointer items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#CBD5E1]">Auto-Apply Preset</span>
+                <span class="gf-switch">
+                  <input id="cfg-auto-apply-preset" type="checkbox" />
+                  <span class="gf-switch-track"></span>
+                </span>
+              </label>
+
+              <label
+                class="gf-glass-card flex h-[30px] cursor-pointer items-center justify-between rounded-[4px] px-2.5"
+                title="When enabled, clicking a layer with no selected keyframes applies to all keyframes on that layer">
+                <span class="text-[9.5px] text-[#CBD5E1]">Layer Fallback (All Keys)</span>
+                <span class="gf-switch">
+                  <input id="cfg-layer-all-keys" type="checkbox" />
+                  <span class="gf-switch-track"></span>
+                </span>
+              </label>
+
+              <div id="cfg-layer-scopes-wrap"
+                class="gf-glass-inset hidden flex-col space-y-1.5 rounded-[4px] px-2.5 py-2">
+                <span class="text-[8.5px] font-semibold tracking-wider text-[#94A3B8]">FALLBACK SCOPES</span>
+                <div id="cfg-layer-scopes" class="flex flex-wrap gap-1">
+                  <button type="button" data-scope="transform" class="gf-scope-pill cursor-pointer rounded-[3px] border px-1.5 py-[2px] text-[8.5px] font-medium transition">Transform</button>
+                  <button type="button" data-scope="effects" class="gf-scope-pill cursor-pointer rounded-[3px] border px-1.5 py-[2px] text-[8.5px] font-medium transition">Effects</button>
+                  <button type="button" data-scope="time_remap" class="gf-scope-pill cursor-pointer rounded-[3px] border px-1.5 py-[2px] text-[8.5px] font-medium transition">Time Remap</button>
+                  <button type="button" data-scope="masks" class="gf-scope-pill cursor-pointer rounded-[3px] border px-1.5 py-[2px] text-[8.5px] font-medium transition">Masks</button>
+                  <button type="button" data-scope="text" class="gf-scope-pill cursor-pointer rounded-[3px] border px-1.5 py-[2px] text-[8.5px] font-medium transition">Text</button>
+                  <button type="button" data-scope="shapes" class="gf-scope-pill cursor-pointer rounded-[3px] border px-1.5 py-[2px] text-[8.5px] font-medium transition">Shapes</button>
+                  <button type="button" data-scope="other" class="gf-scope-pill cursor-pointer rounded-[3px] border px-1.5 py-[2px] text-[8.5px] font-medium transition">Other</button>
+                </div>
+              </div>
+
+              <label
+                class="gf-glass-card flex h-[30px] cursor-pointer items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#CBD5E1]">Live AE Playhead Sync</span>
+                <span class="gf-switch">
+                  <input id="cfg-playhead-sync" type="checkbox" />
+                  <span class="gf-switch-track"></span>
+                </span>
+              </label>
+
+              <label
+                class="gf-glass-card flex h-[30px] cursor-pointer items-center justify-between rounded-[4px] px-2.5"
+                title="Enable or disable live sync &amp; IPC connection with Schwi v2">
+                <span class="text-[9.5px] text-[#CBD5E1]">Schwi v2 Bridge</span>
+                <span class="gf-switch">
+                  <input id="cfg-schwi-bridge" type="checkbox" checked />
+                  <span class="gf-switch-track"></span>
+                </span>
+              </label>
+
+              <label
+                class="gf-glass-card flex cursor-pointer items-center justify-between rounded-[4px] px-2.5 py-1.5"
+                title="Matikan backdrop blur, animasi background, pause video wallpaper, dan pelankan canvas/polling untuk menghemat RAM &amp; CPU">
+                <span class="min-w-0 pr-2">
+                  <span class="block text-[9.5px] font-medium text-[#E2E8F0]">Low RAM / CPU Mode</span>
+                  <span class="block truncate text-[7.5px] text-[#94A3B8]">Tanpa blur, pause video &amp; hemat polling</span>
+                </span>
+                <span class="gf-switch">
+                  <input id="cfg-low-resource" type="checkbox" />
+                  <span class="gf-switch-track"></span>
+                </span>
+              </label>
+
+              <div class="gf-glass-card flex h-[30px] items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#94A3B8]">Existing Expr</span>
+                <div class="relative flex items-center">
+                  <select id="cfg-existing-expr" aria-label="Existing expression policy"
+                    class="gf-select cursor-pointer text-right text-[9.5px] font-semibold text-white">
+                    <option value="overwrite" class="bg-[#101725]">Overwrite</option>
+                    <option value="prompt" class="bg-[#101725]">Prompt</option>
+                    <option value="append" class="bg-[#101725]">Append</option>
+                    <option value="skip" class="bg-[#101725]">Skip</option>
+                  </select>
+                  <svg viewBox="0 0 10 6" class="pointer-events-none absolute right-0 h-[5px] w-[8px] text-[#94A3B8]"
+                    fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M1 1 L5 5 L9 1" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="gf-glass-card flex h-[30px] items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#94A3B8]">Invalid Overshoot</span>
+                <div class="relative flex items-center">
+                  <select id="cfg-overshoot" aria-label="Overshoot policy"
+                    class="gf-select cursor-pointer text-right text-[9.5px] font-semibold text-white">
+                    <option value="skip" class="bg-[#101725]">Allow (Native)</option>
+                    <option value="expression" class="bg-[#101725]">Expression</option>
+                    <option value="clip" class="bg-[#101725]">Clip [0..1]</option>
+                  </select>
+                  <svg viewBox="0 0 10 6" class="pointer-events-none absolute right-0 h-[5px] w-[8px] text-[#94A3B8]"
+                    fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M1 1 L5 5 L9 1" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="gf-glass-card flex h-[30px] items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#94A3B8]">Backdrop Theme</span>
+                <div class="relative flex items-center">
+                  <select id="cfg-theme" aria-label="Backdrop theme"
+                    class="gf-select cursor-pointer text-right text-[9.5px] font-semibold text-white">
+                    <option value="glazzed" class="bg-[#101725]">Glazzed</option>
+                    <option value="midnight" class="bg-[#101725]">Midnight</option>
+                    <option value="slate" class="bg-[#101725]">Slate</option>
+                  </select>
+                  <svg viewBox="0 0 10 6" class="pointer-events-none absolute right-0 h-[5px] w-[8px] text-[#94A3B8]"
+                    fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M1 1 L5 5 L9 1" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="gf-glass-card flex h-[30px] items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#94A3B8]">Preset Panel</span>
+                <div class="relative flex items-center">
+                  <select id="cfg-preset-dock" aria-label="Preset panel mode"
+                    class="gf-select cursor-pointer text-right text-[9.5px] font-semibold text-white">
+                    <option value="auto" class="bg-[#101725]">Auto (Default)</option>
+                    <option value="split" class="bg-[#101725]">Split (Tetap)</option>
+                    <option value="hover" class="bg-[#101725]">Hover Drawer</option>
+                    <option value="rightclick" class="bg-[#101725]">Klik Kanan (Geser)</option>
+                  </select>
+                  <svg viewBox="0 0 10 6" class="pointer-events-none absolute right-0 h-[5px] w-[8px] text-[#94A3B8]"
+                    fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M1 1 L5 5 L9 1" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="gf-glass-card flex h-[30px] items-center justify-between rounded-[4px] px-2.5">
+                <span class="text-[9.5px] text-[#94A3B8]">Sidebar</span>
+                <div class="relative flex items-center">
+                  <select id="cfg-sidebar-mode" aria-label="Sidebar mode"
+                    class="gf-select cursor-pointer text-right text-[9.5px] font-semibold text-white">
+                    <option value="fixed" class="bg-[#101725]">Tetap (Default)</option>
+                    <option value="hover" class="bg-[#101725]">Hover Drawer</option>
+                  </select>
+                  <svg viewBox="0 0 10 6" class="pointer-events-none absolute right-0 h-[5px] w-[8px] text-[#94A3B8]"
+                    fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M1 1 L5 5 L9 1" />
+                  </svg>
+                </div>
+              </div>
+
+              <div id="cfg-blur-wrap" class="gf-glass-card flex flex-col rounded-[4px] px-2.5 py-2 transition-opacity">
+                <div class="mb-1.5 flex items-center justify-between">
+                  <span class="text-[9.5px] text-[#CBD5E1]">Glass Blur &amp; Opacity</span>
+                  <span id="cfg-blur-val" class="font-mono-gf text-[9.5px] text-[#38BDF8]">65%</span>
+                </div>
+                <input id="cfg-blur-slider" aria-label="Glass blur and opacity" type="range" min="0" max="100"
+                  value="65" class="gf-slider w-full" />
+              </div>
+
+              <!-- Manual Button & Card Colors -->
+              <div class="gf-glass-card flex flex-col space-y-1.5 rounded-[4px] px-2.5 py-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9px] font-semibold tracking-wider text-[#94A3B8]">BUTTON &amp; CARD COLOR</span>
+                  <button id="btn-cfg-colors-reset"
+                    class="cursor-pointer text-[8.5px] text-[#38BDF8] hover:underline">Reset</button>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[9.5px] text-[#CBD5E1]">Button Color</span>
+                  <label class="flex cursor-pointer items-center">
+                    <span id="cfg-accent-hex" class="font-mono-gf mr-1.5 text-[8.5px] text-[#94A3B8]">#2589FF</span>
+                    <input id="cfg-accent-color" aria-label="Button accent color" type="color" value="#2589ff"
+                      class="h-[18px] w-[26px] cursor-pointer rounded-[3px] border border-white/20 bg-transparent p-0" />
+                  </label>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[9.5px] text-[#CBD5E1]">Card Color</span>
+                  <label class="flex cursor-pointer items-center">
+                    <span id="cfg-card-hex" class="font-mono-gf mr-1.5 text-[8.5px] text-[#94A3B8]">#141D2C</span>
+                    <input id="cfg-card-color" aria-label="Card surface color" type="color" value="#141d2c"
+                      class="h-[18px] w-[26px] cursor-pointer rounded-[3px] border border-white/20 bg-transparent p-0" />
+                  </label>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[9.5px] text-[#CBD5E1]">Graph Color</span>
+                  <label class="flex cursor-pointer items-center">
+                    <span id="cfg-graph-hex" class="font-mono-gf mr-1.5 text-[8.5px] text-[#94A3B8]">#38BDF8</span>
+                    <input id="cfg-graph-color" aria-label="Graph curve color" type="color" value="#38bdf8"
+                      class="h-[18px] w-[26px] cursor-pointer rounded-[3px] border border-white/20 bg-transparent p-0" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="gf-glass-inset flex flex-col space-y-0.5 rounded-[4px] px-2.5 py-2">
+                <span id="cfg-diag-conn" class="flex items-center text-[9.5px] font-semibold text-[#5CE052]">
+                  <span class="mr-1.5 h-[6px] w-[6px] rounded-full bg-[#5CE052]"></span>Rust Core Online
+                </span>
+                <span class="text-[8.5px] text-[#94A3B8]">Stretch-Safe · Spatial-Safe Bezier</span>
+                <span id="cfg-version-label" class="font-mono-gf text-[8px] text-[#7A8CA5]">Kurv v1.0.0 · Undo 100</span>
+              </div>
+
+              <!-- Auto-Update Module (GitHub Releases) -->
+              <div class="gf-glass-card flex flex-col space-y-1.5 rounded-[4px] px-2.5 py-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[9.5px] font-semibold text-white">Software Update</span>
+                    <span id="cfg-update-status" class="block truncate font-mono-gf text-[8px] text-[#94A3B8]">v1.0.0 · Siap cek update</span>
+                  </div>
+                  <button id="btn-cfg-check-update" type="button"
+                    class="gf-glass-inset shrink-0 cursor-pointer rounded-[3px] px-2 py-1 text-[8.5px] font-semibold text-[#CBD5E1] hover:border-white/30 hover:text-white transition">
+                    Cek Update
+                  </button>
+                </div>
+                <div id="cfg-update-actions" class="hidden items-center gap-1.5 pt-0.5">
+                  <button id="btn-cfg-install-update" type="button"
+                    class="gf-btn-primary flex-1 cursor-pointer rounded-[3px] py-1 text-[8.5px] font-semibold">
+                    Download &amp; Update
+                  </button>
+                  <button id="btn-cfg-open-release" type="button"
+                    class="gf-glass-inset shrink-0 cursor-pointer rounded-[3px] px-2 py-1 text-[8.5px] font-medium text-[#CBD5E1] hover:border-white/30 hover:text-white transition">
+                    Release Notes
+                  </button>
+                </div>
+              </div>
+
+              <button id="btn-cfg-tiktok" type="button"
+                class="gf-glass-card flex h-[30px] w-full cursor-pointer items-center justify-between rounded-[4px] px-2.5 text-left transition hover:border-white/25">
+                <span class="flex items-center text-[9.5px] font-medium text-[#CBD5E1]">
+                  <svg viewBox="0 0 24 24" class="mr-2 h-[12px] w-[12px] shrink-0 text-white" fill="currentColor" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/>
+                  </svg>
+                  TikTok
+                </span>
+                <span class="font-mono-gf text-[9.5px] font-semibold text-[#38BDF8]">@em.n.ef</span>
+              </button>
+
+              <!-- WALLPAPER MODULE -->
+              <div class="gf-glass-card flex flex-col space-y-1.5 rounded-[5px] p-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9px] font-semibold tracking-wider text-[#94A3B8]">WALLPAPER</span>
+                  <button id="btn-wp-clear"
+                    class="hidden cursor-pointer text-[8.5px] text-[#EF4444] hover:underline">Remove</button>
+                </div>
+
+                <!-- Built-in Animated Live Wallpapers -->
+                <div class="grid grid-cols-4 gap-1">
+                  <button type="button" data-live-wp="default" class="gf-live-wp-btn is-active"
+                    title="Default ambient backdrop">
+                    <span class="mb-1 h-[14px] w-full rounded-[3px] border border-white/15"
+                      style="background: linear-gradient(140deg, #15253b, #0f172a 55%, #241626);"></span>
+                    <span class="text-[8px] font-medium text-[#CBD5E1]">Default</span>
+                  </button>
+                  <button type="button" data-live-wp="aurora" class="gf-live-wp-btn"
+                    title="Animated Aurora Silk live wallpaper">
+                    <span class="mb-1 h-[14px] w-full rounded-[3px] border border-white/15"
+                      style="background: linear-gradient(135deg, #0ea5e9, #10b981 55%, #6366f1);"></span>
+                    <span class="text-[8px] font-medium text-[#CBD5E1]">Aurora</span>
+                  </button>
+                  <button type="button" data-live-wp="nebula" class="gf-live-wp-btn"
+                    title="Animated Crimson Ember live wallpaper">
+                    <span class="mb-1 h-[14px] w-full rounded-[3px] border border-white/15"
+                      style="background: linear-gradient(135deg, #f43f5e, #fb923c 55%, #a855f7);"></span>
+                    <span class="text-[8px] font-medium text-[#CBD5E1]">Ember</span>
+                  </button>
+                  <button type="button" data-live-wp="grid" class="gf-live-wp-btn"
+                    title="Animated Prism Wave live wallpaper">
+                    <span class="mb-1 h-[14px] w-full rounded-[3px] border border-white/15"
+                      style="background: linear-gradient(135deg, #22d3ee, #3b82f6 50%, #a855f7);"></span>
+                    <span class="text-[8px] font-medium text-[#CBD5E1]">Prism</span>
+                  </button>
+                </div>
+
+                <!-- Drag & Drop Zone -->
+                <div id="wp-dropzone" role="button" tabindex="0" aria-label="Drag and drop wallpaper or click to browse"
+                  class="gf-wp-dropzone flex cursor-pointer flex-col items-center justify-center rounded-[5px] px-2 py-2.5 text-center">
+                  <svg viewBox="0 0 16 16" class="gf-wp-drop-icon mb-1 h-[14px] w-[14px] text-[#38BDF8]" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 10 V3 M5 5.5 L8 2.5 L11 5.5" />
+                    <path d="M2.5 11 V13 H13.5 V11" />
+                  </svg>
+                  <span class="text-[9.5px] font-semibold text-white">Drag &amp; Drop Wallpaper</span>
+                  <span class="text-[8px] text-[#94A3B8]">PNG, JPG, GIF, MP4, MKV</span>
+                  <input id="wp-file-input" type="file" accept="image/*,video/mp4,video/x-matroska,.mp4,.mkv,.webm" class="hidden" />
+                </div>
+
+                <!-- Choose / Match Color -->
+                <div class="flex items-center">
+                  <button id="btn-wp-choose"
+                    class="gf-glass-inset mr-1.5 flex h-[26px] flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[9px] font-medium text-[#CBD5E1] hover:border-white/30 hover:text-white transition">
+                    <svg viewBox="0 0 14 14" class="mr-1 h-[10px] w-[10px]" fill="none" stroke="currentColor"
+                      stroke-width="1.3" stroke-linejoin="round">
+                      <rect x="1.5" y="2.5" width="11" height="9" rx="1.5" />
+                      <circle cx="5" cy="5.5" r="1" />
+                      <path d="M2 10.5 L5.5 7.5 L8 9.5 L10 7.5 L12.5 10.5" />
+                    </svg>
+                    <span>Choose Wallpaper</span>
+                  </button>
+                  <button id="btn-wp-match-color"
+                    class="gf-glass-inset flex h-[26px] flex-1 cursor-pointer items-center justify-center rounded-[4px] border-[#38BDF8]/40 text-[9px] font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/15 transition">
+                    <svg viewBox="0 0 14 14" class="mr-1 h-[10px] w-[10px]" fill="none" stroke="currentColor"
+                      stroke-width="1.3">
+                      <circle cx="7" cy="7" r="5" />
+                      <path d="M7 2 A5 5 0 0 1 7 12 Z" fill="currentColor" fill-opacity="0.35" />
+                    </svg>
+                    <span>Match Color</span>
+                  </button>
+                </div>
+
+                <!-- Zoom / Horizontal / Vertical Sliders -->
+                <div class="space-y-1 pt-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="w-[54px] shrink-0 text-[9px] font-medium text-[#CBD5E1]">Zoom</span>
+                    <input id="wp-zoom" aria-label="Wallpaper zoom" type="range" min="50" max="250" value="100"
+                      class="gf-slider mx-1.5 flex-1" />
+                    <span id="wp-zoom-val"
+                      class="font-mono-gf w-[30px] shrink-0 text-right text-[9px] text-[#38BDF8]">100%</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="w-[54px] shrink-0 text-[9px] font-medium text-[#CBD5E1]">Horizontal</span>
+                    <input id="wp-pos-x" aria-label="Wallpaper horizontal offset" type="range" min="-100" max="100"
+                      value="0" class="gf-slider mx-1.5 flex-1" />
+                    <span id="wp-pos-x-val"
+                      class="font-mono-gf w-[30px] shrink-0 text-right text-[9px] text-[#CBD5E1]">0</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="w-[54px] shrink-0 text-[9px] font-medium text-[#CBD5E1]">Vertical</span>
+                    <input id="wp-pos-y" aria-label="Wallpaper vertical offset" type="range" min="-100" max="100"
+                      value="0" class="gf-slider mx-1.5 flex-1" />
+                    <span id="wp-pos-y-val"
+                      class="font-mono-gf w-[30px] shrink-0 text-right text-[9px] text-[#CBD5E1]">0</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="w-[54px] shrink-0 text-[9px] font-medium text-[#CBD5E1]">Opacity</span>
+                    <input id="wp-opacity" aria-label="Wallpaper opacity" type="range" min="15" max="100" value="48"
+                      class="gf-slider mx-1.5 flex-1" />
+                    <span id="wp-opacity-val"
+                      class="font-mono-gf w-[30px] shrink-0 text-right text-[9px] text-[#CBD5E1]">48%</span>
+                  </div>
+                </div>
+
+                <!-- Reset / Apply -->
+                <div class="flex items-center pt-0.5">
+                  <button id="btn-wp-reset"
+                    class="gf-glass-inset mr-1.5 flex h-[26px] flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[9px] font-medium text-[#CBD5E1] hover:border-white/30 hover:text-white transition">
+                    <svg viewBox="0 0 14 14" class="mr-1 h-[10px] w-[10px]" fill="none" stroke="currentColor"
+                      stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6.5 A4.5 4.5 0 1 1 4.2 10.2" />
+                      <path d="M1.5 5 L3 6.8 L4.8 5.2" />
+                    </svg>
+                    <span>Reset</span>
+                  </button>
+                  <button id="btn-wp-apply"
+                    class="gf-btn-primary flex h-[26px] flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[9px] font-semibold transition">
+                    <svg viewBox="0 0 12 12" class="mr-1 h-[9px] w-[9px]" fill="none" stroke="currentColor"
+                      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 6.5 L4.8 9.2 L10 3" />
+                    </svg>
+                    <span>Apply</span>
+                  </button>
+                </div>
+
+                <!-- Saved Wallpapers Strip (up to 6) -->
+                <div class="flex items-center justify-between pt-0.5">
+                  <div id="wp-history-list" class="flex flex-1 items-center overflow-x-auto gf-seg-scroll"></div>
+                  <span id="wp-count" class="font-mono-gf ml-1.5 shrink-0 text-[8.5px] text-[#64748B]">0/6</span>
+                </div>
+              </div>
+
+              <!-- BACKUP & MIGRATE (.kurvpack) -->
+              <div class="gf-glass-card flex flex-col space-y-1.5 rounded-[5px] p-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9px] font-semibold tracking-wider text-[#94A3B8]">BACKUP &amp; MIGRATE</span>
+                  <span class="font-mono-gf text-[8px] text-[#38BDF8]">.kurvpack</span>
+                </div>
+                <p class="text-[8.5px] text-[#94A3B8]">Custom curves, Motion Rigs, settings, theme &amp; wallpaper.</p>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-bundle-export" type="button"
+                    class="gf-glass-inset flex h-[26px] flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[9px] font-semibold text-[#CBD5E1] hover:border-[#38BDF8]/50 hover:text-white transition"
+                    title="Export full Kurv backup (.kurvpack)">
+                    <svg viewBox="0 0 14 14" class="mr-1 h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 9.5 V2.5 M4.5 5 L7 2.5 L9.5 5" />
+                      <path d="M2.5 10.5 V12 H11.5 V10.5" />
+                    </svg>
+                    <span>Export Pack</span>
+                  </button>
+                  <button id="btn-bundle-import" type="button"
+                    class="gf-glass-inset flex h-[26px] flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[9px] font-semibold text-[#CBD5E1] hover:border-[#38BDF8]/50 hover:text-white transition"
+                    title="Restore backup from a .kurvpack file">
+                    <svg viewBox="0 0 14 14" class="mr-1 h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 2.5 V9.5 M4.5 7 L7 9.5 L9.5 7" />
+                      <path d="M2.5 10.5 V12 H11.5 V10.5" />
+                    </svg>
+                    <span>Import Pack</span>
+                  </button>
+                  <input id="input-bundle-import" type="file" accept=".kurvpack,.json" class="hidden" />
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-reset-settings"
+              class="gf-glass-inset mt-1.5 flex h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[9.5px] text-[#CBD5E1] hover:border-white/30 hover:text-white transition">
+              Reset Preferences
+            </button>
+          </section>
+
+          <!-- PAGE 4: PARAMETRIC ENGINE (ELASTIC, BOUNCE, WAVE, STEPS) -->
+          <section id="page-param" class="hidden h-full flex-col overflow-hidden">
+            <!-- Top Kind & Direction Header -->
+            <header class="mb-1.5 flex h-[28px] shrink-0 items-center">
+              <div class="gf-glass-inset mr-1 flex h-full flex-1 overflow-hidden rounded-[4px] p-[2px]">
+                <button data-pkind="elastic"
+                  class="pkind-btn gf-btn-active mr-[1px] flex-auto cursor-pointer rounded-[3px] px-0.5 text-[8px] transition">Elastic</button>
+                <button data-pkind="bounce"
+                  class="pkind-btn mr-[1px] flex-auto cursor-pointer rounded-[3px] px-0.5 text-[8px] text-[#94A3B8] hover:text-white transition">Bounce</button>
+                <button data-pkind="wave"
+                  class="pkind-btn mr-[1px] flex-auto cursor-pointer rounded-[3px] px-0.5 text-[8px] text-[#94A3B8] hover:text-white transition">Wave</button>
+                <button data-pkind="ripple"
+                  class="pkind-btn mr-[1px] flex-auto cursor-pointer rounded-[3px] px-0.5 text-[8px] text-[#94A3B8] hover:text-white transition">Ripple</button>
+                <button data-pkind="steps"
+                  class="pkind-btn flex-auto cursor-pointer rounded-[3px] px-0.5 text-[8px] text-[#94A3B8] hover:text-white transition">Steps</button>
+              </div>
+              <div class="gf-glass-inset flex h-full w-[58px] shrink-0 overflow-hidden rounded-[4px] p-[2px]">
+                <button data-pdir="out"
+                  class="pdir-btn flex-1 cursor-pointer rounded-[3px] bg-white/15 text-[8px] font-semibold text-white transition"
+                  title="Ease Out">Out</button>
+                <button data-pdir="in"
+                  class="pdir-btn flex-1 cursor-pointer rounded-[3px] text-[8px] text-[#94A3B8] hover:text-white transition"
+                  title="Ease In">In</button>
+                <button data-pdir="inout"
+                  class="pdir-btn flex-1 cursor-pointer rounded-[3px] text-[8px] text-[#94A3B8] hover:text-white transition"
+                  title="Ease In & Out">I/O</button>
+              </div>
+            </header>
+
+            <!-- Parametric Copy & Set Popover -->
+            <div id="param-set-popover" class="gf-glass-card mb-1.5 hidden shrink-0 flex-col rounded-[4px] p-2">
+              <div class="mb-1.5 flex items-center justify-between">
+                <span class="text-[9px] font-semibold text-[#CBD5E1]">Parametric config</span>
+                <div class="flex items-center">
+                  <button id="btn-param-copy-set"
+                    class="mr-1 cursor-pointer rounded-[3px] border border-white/15 px-1.5 py-0.5 text-[8.5px] font-semibold text-[#CBD5E1] hover:border-white/35 hover:text-white">Copy</button>
+                  <button id="btn-param-copy-expr"
+                    class="cursor-pointer rounded-[3px] border border-white/15 px-1.5 py-0.5 text-[8.5px] font-semibold text-[#CBD5E1] hover:border-white/35 hover:text-white">Copy
+                    Expr</button>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <input id="input-param-set" type="text" placeholder="elastic(1.00, 2.5, 5.0, out)"
+                  class="gf-glass-inset font-mono-gf mr-1 flex-1 rounded-[3px] px-1.5 py-1 text-[9.5px] text-white outline-none" />
+                <button id="btn-param-import-set"
+                  class="gf-btn-primary cursor-pointer rounded-[3px] px-2.5 py-1 text-[9px] font-semibold">Set</button>
+              </div>
+            </div>
+
+            <!-- Parametric Interactive Graph (1:1 Aspect Square Viewport) -->
+            <div id="param-graph-slot" class="mb-1.5 flex flex-1 min-h-[140px] w-full items-center justify-center overflow-hidden">
+              <div id="param-graph-box" class="gf-glass-inset relative h-full w-full overflow-hidden rounded-[4px]">
+              <div
+                class="pointer-events-none absolute top-1.5 left-1.5 right-1.5 z-10 flex items-center justify-between">
+                <div
+                  class="gf-glass-chip pointer-events-auto flex items-center px-1.5 py-[2px]">
+                  <span id="param-badge-dot" class="mr-1 h-[5px] w-[5px] rounded-full bg-[#38BDF8]"></span>
+                  <span id="param-hud-badge" class="font-mono-gf text-[8.5px] text-[#E2E8F0]">Elastic · Out</span>
+                </div>
+                <div class="pointer-events-auto flex items-center">
+                  <button id="btn-param-read" aria-label="Read Parametric from AE"
+                    class="gf-glass-chip mr-1 flex h-[18px] cursor-pointer items-center justify-center px-1.5 text-[8.5px] font-semibold text-[#E2E8F0] hover:text-white"
+                    title="Read Parametric expression from selected AE property">
+                    <svg viewBox="0 0 12 12" class="mr-0.5 h-[9px] w-[9px]" fill="none" stroke="currentColor"
+                      stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9.5 2.5 L3.5 8.5 M3.5 4.5 V8.5 H7.5" />
+                    </svg>
+                    <span>Read</span>
+                  </button>
+                  <button id="btn-param-copy" aria-label="Copy AE Expression"
+                    class="gf-glass-chip mr-1 flex h-[18px] cursor-pointer items-center justify-center px-1.5 text-[8.5px] font-semibold text-[#E2E8F0] hover:text-white"
+                    title="Copy After Effects Expression">Expr</button>
+                  <button id="btn-param-reset" aria-label="Reset Parametric Settings"
+                    class="gf-glass-chip flex h-[18px] w-[20px] cursor-pointer items-center justify-center text-[#E2E8F0] hover:text-white"
+                    title="Reset Parameters">
+                    <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor"
+                      stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9.5 4.2 A4 4 0 1 0 10 7.2" />
+                      <path d="M9.8 1.8 V4.4 H7.2" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <svg id="param-svg" viewBox="0 0 280 206"
+                class="absolute top-0 left-0 h-full w-full cursor-grab active:cursor-grabbing touch-none">
+                <defs>
+                  <linearGradient id="grad-elastic" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30" />
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="grad-bounce" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F5B82E" stop-opacity="0.30" />
+                    <stop offset="100%" stop-color="#F5B82E" stop-opacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="grad-wave" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="grad-ripple" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#C084FC" stop-opacity="0.30" />
+                    <stop offset="100%" stop-color="#C084FC" stop-opacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="grad-steps" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5CE052" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#5CE052" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <g id="param-svg-grid"></g>
+                <path id="param-svg-area" stroke="none" />
+                <path id="param-svg-curve" fill="none" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <g id="param-svg-handles"></g>
+              </svg>
+
+              <!-- Floating Tabular Handle HUD -->
+              <div id="param-handle-hud"
+                class="pointer-events-none absolute bottom-1.5 right-2 rounded-[3px] bg-[#2589FF]/95 px-1.5 py-[1px] font-mono-gf text-[8.5px] font-bold text-white shadow">
+                Amp 1.00 · 2.5 Hz
+              </div>
+              </div>
+            </div>
+
+            <!-- Playable Motion Preview Bar -->
+            <div class="gf-glass-card mb-1.5 flex h-[24px] shrink-0 items-center rounded-[4px] px-1">
+              <button id="btn-param-play" aria-label="Play Parametric Preview"
+                class="gf-btn-primary mr-2 flex h-[16px] w-[16px] shrink-0 cursor-pointer items-center justify-center rounded-[3px]">
+                <svg id="icon-param-play" viewBox="0 0 10 10" class="h-[8px] w-[8px] text-white" fill="currentColor">
+                  <path d="M2 1.5 L8.5 5 L2 8.5 Z" />
+                </svg>
+              </button>
+              <div class="relative h-[4px] flex-1 rounded-full bg-[#090F17]">
+                <div id="param-motion-target"
+                  class="pointer-events-none absolute top-1/2 hidden h-[10px] w-[1.5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/45">
+                </div>
+                <div id="param-motion-fill" class="absolute top-0 left-0 h-full w-0 rounded-full bg-[#38BDF8]"></div>
+                <div id="param-motion-ball"
+                  class="absolute top-1/2 left-0 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#38BDF8] bg-white shadow">
+                </div>
+              </div>
+              <span class="font-mono-gf ml-2 text-[8.5px] text-[#94A3B8]">1.0s</span>
+            </div>
+
+            <!-- Compact Numeric Scrub Cards (matches Curve Out/In cards, zero sliders) -->
+            <div id="param-elastic-controls" class="mb-1.5 flex h-[40px] shrink-0">
+              <div id="scrub-el-amp"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Up/Down · Drag or scroll to adjust Amplitude">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>AMP
+                  </span>
+                </div>
+                <input id="param-el-amp-input" aria-label="Elastic Amplitude" type="text" value="1.00"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-el-freq"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Left/Right · Drag or scroll to adjust Frequency">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>FREQ
+                  </span>
+                  <span class="text-[8px] text-[#94A3B8]">Hz</span>
+                </div>
+                <input id="param-el-freq-input" aria-label="Elastic Frequency" type="text" value="2.5"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-el-decay"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 2 Left/Right · Drag or scroll to adjust Decay">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>DECAY
+                  </span>
+                </div>
+                <input id="param-el-decay-input" aria-label="Elastic Decay" type="text" value="5.0"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-el-ramp"
+                class="gf-glass-card gf-scrub-card flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 3 Left/Right · Shift initial wave onset right">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>RAMP
+                  </span>
+                </div>
+                <input id="param-el-ramp-input" aria-label="Elastic Ramp Onset" type="text" value="0.00"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+            </div>
+
+            <div id="param-bounce-controls" class="mb-1.5 hidden h-[40px] shrink-0">
+              <div id="scrub-bn-count"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Left/Right · Drag or scroll to set Bounces">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>BOUNCE
+                  </span>
+                </div>
+                <input id="param-bn-count-input" aria-label="Bounce Count" type="text" value="4"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-bn-grav"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Up/Down · Drag or scroll to adjust Gravity">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>GRAV
+                  </span>
+                </div>
+                <input id="param-bn-grav-input" aria-label="Bounce Gravity" type="text" value="2.40"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-bn-squash"
+                class="gf-glass-card gf-scrub-card flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 2 Left/Right · Drag or scroll to adjust Squash">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>SQUASH
+                  </span>
+                </div>
+                <input id="param-bn-squash-input" aria-label="Bounce Squash" type="text" value="0.00"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+            </div>
+
+            <div id="param-wave-controls" class="mb-1.5 hidden h-[40px] shrink-0">
+              <div id="scrub-wv-amp"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Top Handle Up/Down · Drag or scroll to adjust Wave Amplitude">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>AMP
+                  </span>
+                </div>
+                <input id="param-wv-amp-input" aria-label="Wave Amplitude" type="text" value="1.00"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-wv-freq"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Ring Handle Left/Right · Drag or scroll to adjust Wave Cycles">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>FREQ
+                  </span>
+                  <span class="text-[8px] text-[#94A3B8]">Hz</span>
+                </div>
+                <input id="param-wv-freq-input" aria-label="Wave Frequency" type="text" value="2.0"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-wv-damp"
+                class="gf-glass-card gf-scrub-card flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Top Handle Left/Right · Drag or scroll to adjust Wave Damping">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>DAMP
+                  </span>
+                </div>
+                <input id="param-wv-damp-input" aria-label="Wave Damping" type="text" value="0.0"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+            </div>
+
+            <div id="param-ripple-controls" class="mb-1.5 hidden h-[40px] shrink-0">
+              <div id="scrub-rp-amp"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Up/Down · Drag or scroll to adjust Ripple Amplitude">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>AMP
+                  </span>
+                </div>
+                <input id="param-rp-amp-input" aria-label="Ripple Amplitude" type="text" value="0.55"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-rp-freq"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Left/Right · Drag or scroll to adjust Ripple Frequency (up to 30 Hz)">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>FREQ
+                  </span>
+                  <span class="text-[8px] text-[#94A3B8]">Hz</span>
+                </div>
+                <input id="param-rp-freq-input" aria-label="Ripple Frequency" type="text" value="3.0"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-rp-damp"
+                class="gf-glass-card gf-scrub-card flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 2 Left/Right · Drag or scroll to adjust Ripple Damping">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>DAMP
+                  </span>
+                </div>
+                <input id="param-rp-damp-input" aria-label="Ripple Damping" type="text" value="1.5"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+            </div>
+
+            <div id="param-steps-controls" class="mb-1.5 hidden h-[40px] shrink-0">
+              <div id="scrub-st-count"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Left/Right · Drag or scroll to set Steps">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>STEPS
+                  </span>
+                </div>
+                <input id="param-st-count-input" aria-label="Steps Count" type="text" value="5"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-st-bias"
+                class="gf-glass-card gf-scrub-card mr-1.5 flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 1 Up/Down · Drag or scroll to adjust Timing Bias">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>BIAS
+                  </span>
+                </div>
+                <input id="param-st-bias-input" aria-label="Steps Bias" type="text" value="0.50"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+              <div id="scrub-st-smooth"
+                class="gf-glass-card gf-scrub-card flex flex-1 cursor-ns-resize flex-col justify-between rounded-[4px] px-2 py-1"
+                title="Handle 2 Left/Right · Drag or scroll to adjust Smoothness">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center text-[8px] font-semibold tracking-wider text-[#CBD5E1]">
+                    <span class="mr-1 h-[4px] w-[4px] rounded-full bg-[#CBD5E1]/75"></span>SMOOTH
+                  </span>
+                </div>
+                <input id="param-st-smooth-input" aria-label="Steps Smoothness" type="text" value="0.00"
+                  class="font-mono-gf w-full bg-transparent text-[13px] font-medium leading-none text-white outline-none" />
+              </div>
+            </div>
+
+            <!-- Live Parametric Config Line (matches Curve css_string readout) -->
+            <div id="param-status-line"
+              class="gf-wide-hide font-mono-gf mb-1.5 cursor-pointer truncate px-0.5 text-[8.5px] text-[#94A3B8] hover:text-white transition"
+              title="Click to copy parametric config">
+              elastic(1.00, 2.5, 5.0, out)
+            </div>
+
+            <!-- Output Mode & Apply Action Bar -->
+            <div class="flex h-[32px] shrink-0 items-center">
+              <div class="gf-glass-inset mr-1.5 flex h-full w-[86px] shrink-0 overflow-hidden rounded-[4px] p-[1px]">
+                <button data-pout="expression"
+                  class="pout-btn flex-1 cursor-pointer rounded-[3px] bg-white/15 text-[9px] font-semibold text-white transition"
+                  title="Apply as live After Effects expression">Expr</button>
+                <button data-pout="bake"
+                  class="pout-btn flex-1 cursor-pointer rounded-[3px] text-[9px] text-[#94A3B8] hover:text-white transition"
+                  title="Bake into After Effects keyframes">Bake</button>
+              </div>
+              <button id="btn-param-apply"
+                class="gf-btn-primary mr-1.5 flex h-full flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[10.5px] font-semibold">
+                Apply Expr
+              </button>
+              <button id="btn-param-clear" aria-label="Clear expression and normalize"
+                class="gf-glass-inset flex h-full w-[30px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#F87171] hover:border-[#F87171]/60 hover:text-white transition"
+                title="Clear expression &amp; normalize keyframes">
+                <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round">
+                  <path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <section id="page-rigs" class="hidden h-full flex-col overflow-hidden">
+            <!-- Top Context Header -->
+            <header class="mb-1.5 flex h-[28px] shrink-0 items-center">
+              <div id="rig-cat-dropdown-wrap" class="relative mr-1.5 flex h-full flex-1 min-w-0">
+                <button id="btn-rig-cat" type="button"
+                  class="gf-glass-card flex h-full w-full cursor-pointer items-center justify-between rounded-[4px] px-2 text-left transition hover:border-white/30"
+                  title="Filter Motion Lab category">
+                  <span class="flex items-center min-w-0">
+                    <span id="rig-hdr-dot" class="mr-1.5 h-[6px] w-[6px] shrink-0 rounded-full bg-[#38BDF8]"></span>
+                    <span class="truncate text-[10.5px] font-semibold text-white">Motion Lab</span>
+                    <span id="rig-hdr-cat" class="ml-1.5 truncate font-mono-gf text-[8.5px] text-[#94A3B8]">All (68)</span>
+                  </span>
+                  <svg viewBox="0 0 10 6" class="ml-1 h-[5px] w-[8px] shrink-0 text-[#94A3B8]" fill="none" stroke="currentColor"
+                    stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 1 L5 5 L9 1" />
+                  </svg>
+                </button>
+                <div id="rig-cat-menu"
+                  class="gf-glass-card hidden absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-[220px] flex-col overflow-y-auto overflow-x-hidden rounded-[4px] bg-[#101725]/95 p-1 shadow-xl gf-scroll-invisible">
+                </div>
+              </div>
+
+              <div class="gf-glass-inset flex h-full w-[100px] shrink-0 overflow-hidden rounded-[4px] p-[1px]">
+                <button id="btn-rig-intro" type="button"
+                  class="gf-btn-active flex-1 cursor-pointer whitespace-nowrap rounded-[3px] px-1 text-[8.5px] font-medium transition"
+                  title="Normal Mode (play forward from layer inPoint)">Normal</button>
+                <button id="btn-rig-outro" type="button"
+                  class="flex-1 cursor-pointer whitespace-nowrap rounded-[3px] px-1 text-[8.5px] font-medium text-[#94A3B8] hover:text-white transition"
+                  title="Reverse Mode (exact time-reversed playback toward layer outPoint)">Reverse</button>
+              </div>
+            </header>
+
+            <!-- Save Custom Rig Inline Popover -->
+            <div id="rig-save-popover" class="gf-glass-card mb-1.5 hidden shrink-0 flex-col rounded-[4px] p-2">
+              <div class="mb-1 flex items-center justify-between">
+                <span class="text-[9px] font-semibold text-[#CBD5E1]">Save Custom Motion Rig</span>
+                <button id="btn-rig-save-cancel" type="button"
+                  class="cursor-pointer rounded-[3px] px-1 text-[9px] text-[#94A3B8] hover:text-white">Cancel</button>
+              </div>
+              <div class="flex items-center">
+                <input id="input-rig-save-name" type="text" placeholder="Rig preset name..."
+                  class="gf-glass-inset mr-1 flex-1 rounded-[3px] px-2 py-1 text-[9.5px] text-white outline-none" />
+                <button id="btn-rig-save-confirm" type="button"
+                  class="gf-btn-primary cursor-pointer rounded-[3px] px-2.5 py-1 text-[9px] font-semibold">Save</button>
+              </div>
+            </div>
+
+            <!-- Responsive Workspace Split -->
+            <div class="gf-rig-split">
+              <!-- Stage Column: Preview + Scrub Params + Action Bar -->
+              <div class="gf-rig-stage">
+                <!-- Live Simulation Viewport -->
+                <div class="gf-glass-inset gf-rig-viewport relative h-[98px] w-full shrink-0 overflow-hidden rounded-[4px]">
+                  <canvas id="rig-preview-canvas" class="relative z-[1] block h-full w-full"></canvas>
+
+                  <!-- Top HUD -->
+                  <div class="pointer-events-none absolute left-1.5 right-1.5 top-1.5 z-10 flex items-center justify-between gap-1">
+                    <div class="gf-glass-chip pointer-events-auto flex max-w-[54%] items-center px-1.5 py-[2px]">
+                      <span id="rig-hud-dot" class="mr-1 h-[5px] w-[5px] shrink-0 rounded-full bg-[#38BDF8]"></span>
+                      <span id="rig-hud-name" class="truncate font-mono-gf text-[8.5px] text-[#E2E8F0]">Bounce Vertical</span>
+                    </div>
+                    <div class="pointer-events-auto flex items-center gap-1">
+                      <button id="btn-rig-sample" type="button" aria-label="Sample expression from selected AE layer"
+                        class="gf-glass-chip flex h-[18px] cursor-pointer items-center justify-center px-1.5 text-[8.5px] font-semibold text-[#CBD5E1] hover:text-white"
+                        title="Sample expression or Text Animator from selected AE layer">
+                        <svg viewBox="0 0 12 12" class="mr-0.5 h-[9px] w-[9px]" fill="none" stroke="currentColor"
+                          stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M9.5 2.5 L3.5 8.5 M3.5 4.5 V8.5 H7.5" />
+                        </svg>
+                        <span>Sample</span>
+                      </button>
+                      <button id="btn-rig-copy" type="button" aria-label="Copy generated AE expression"
+                        class="gf-glass-chip flex h-[18px] cursor-pointer items-center justify-center px-1.5 text-[8.5px] font-semibold text-[#CBD5E1] hover:text-white"
+                        title="Copy generated After Effects expression">Expr</button>
+                      <button id="btn-rig-reset" type="button" aria-label="Reset rig parameters"
+                        class="gf-glass-chip flex h-[18px] w-[20px] cursor-pointer items-center justify-center text-[#CBD5E1] hover:text-white"
+                        title="Reset parameters to preset defaults">
+                        <svg viewBox="0 0 12 12" class="h-[9px] w-[9px]" fill="none" stroke="currentColor"
+                          stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M9.5 4.2 A4 4 0 1 0 10 7.2" />
+                          <path d="M9.8 1.8 V4.4 H7.2" />
+                        </svg>
+                      </button>
+                      <button id="btn-rig-replay" type="button" aria-label="Replay preview"
+                        class="gf-glass-chip flex h-[18px] w-[20px] cursor-pointer items-center justify-center text-[#CBD5E1] hover:text-white"
+                        title="Replay preview simulation">
+                        <svg viewBox="0 0 12 12" class="h-[9px] w-[9px]" fill="currentColor">
+                          <path d="M3 2.2 L9.5 6 L3 9.8 Z" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Bottom HUD: Editable Preview Word + Target Selector Chips -->
+                  <div class="pointer-events-none absolute bottom-1.5 left-1.5 right-1.5 z-10 flex items-center justify-between gap-1">
+                    <input id="input-rig-sample-text" type="text" value="Kurv" maxlength="20" aria-label="Preview text"
+                      title="Edit preview word"
+                      class="gf-glass-chip pointer-events-auto h-[17px] w-[62px] bg-[#080d15]/70 px-1.5 font-mono-gf text-[8px] font-medium text-white/85 outline-none focus:w-[88px] focus:text-white transition-all" />
+                    <div id="rig-target-chips" class="pointer-events-auto flex flex-wrap items-center justify-end gap-1"></div>
+                  </div>
+                </div>
+
+                <!-- Timing Mode & Span Bar (Layer Length vs AE Marker) -->
+                <div class="flex h-[24px] shrink-0 items-center justify-between gap-1.5">
+                  <div class="gf-glass-inset flex h-full flex-1 overflow-hidden rounded-[4px] p-[1px]">
+                    <button id="btn-rig-time-layer" type="button"
+                      class="gf-btn-active flex-1 cursor-pointer rounded-[3px] text-[8.5px] transition"
+                      title="Fit animation timing proportionally to layer duration (inPoint..outPoint)">Layer</button>
+                    <button id="btn-rig-time-marker" type="button"
+                      class="flex-1 cursor-pointer rounded-[3px] text-[8.5px] text-[#94A3B8] hover:text-white transition"
+                      title="Fit animation timing between layer Markers (inPoint→M1 or M1→M2)">Marker</button>
+                  </div>
+
+                  <div id="rig-layer-fit-wrap"
+                    class="gf-glass-card flex h-full w-[92px] shrink-0 cursor-ew-resize items-center justify-between rounded-[4px] px-2"
+                    title="Layer span % · Drag or scroll (5%..100%), double-click for 100%">
+                    <span class="text-[8px] font-semibold tracking-wider text-[#94A3B8]">FIT</span>
+                    <span id="rig-fit-val" class="font-mono-gf text-[9.5px] font-semibold text-[#38BDF8]">100%</span>
+                  </div>
+
+                  <div id="rig-marker-tools-wrap" class="hidden h-full shrink-0 items-center gap-1">
+                    <span class="gf-glass-inset flex h-full items-center rounded-[4px] px-1.5 font-mono-gf text-[8px] text-[#94A3B8]"
+                      title="Reads 1st marker for Normal, last marker for Reverse (or M1..M2)">M1/M2</span>
+                    <button id="btn-rig-add-marker" type="button"
+                      class="gf-glass-card flex h-full cursor-pointer items-center rounded-[4px] px-2 text-[8.5px] font-semibold text-[#38BDF8] hover:border-[#38BDF8]/50 hover:text-white transition"
+                      title="Add a Layer Marker at current playhead in After Effects">+ Mark</button>
+                  </div>
+                </div>
+
+                <!-- Per-Animator AE Options Bar (Visible only on Text Animator presets) -->
+                <div id="rig-anim-options-bar" class="hidden shrink-0 flex-col gap-1">
+                  <div class="flex h-[22px] items-center gap-1">
+                    <select id="sel-rig-order" aria-label="Animator Order"
+                      title="Character stagger order (Forward / Reverse / Center-Out / Random)"
+                      class="gf-glass-inset gf-select h-full min-w-0 flex-1 cursor-pointer rounded-[4px] px-1 text-[8.5px] font-semibold text-white outline-none">
+                      <option value="forward">Ord: Fwd</option>
+                      <option value="reverse">Ord: Rev</option>
+                      <option value="center_out">Ord: Ctr</option>
+                      <option value="random">Ord: Rnd</option>
+                    </select>
+                    <select id="sel-rig-based-on" aria-label="Selector Based On"
+                      title="AE Range Selector Based On (Characters / No Space / Words / Lines)"
+                      class="gf-glass-inset gf-select h-full min-w-0 flex-1 cursor-pointer rounded-[4px] px-1 text-[8.5px] font-semibold text-white outline-none">
+                      <option value="1">Chars</option>
+                      <option value="2">No Space</option>
+                      <option value="3">Words</option>
+                      <option value="4">Lines</option>
+                    </select>
+                    <select id="sel-rig-shape" aria-label="Range Selector Shape"
+                      title="AE Range Selector Shape for Bake (Auto / Ramp / Smooth / Round / Triangle / Square)"
+                      class="gf-glass-inset gf-select h-full min-w-0 flex-1 cursor-pointer rounded-[4px] px-1 text-[8.5px] font-semibold text-white outline-none">
+                      <option value="0">Shp: Auto</option>
+                      <option value="2">Ramp Up</option>
+                      <option value="3">Ramp Dn</option>
+                      <option value="6">Smooth</option>
+                      <option value="5">Round</option>
+                      <option value="4">Triangle</option>
+                      <option value="1">Square</option>
+                    </select>
+                  </div>
+                  <div class="flex h-[20px] items-center gap-1">
+                    <button id="btn-rig-opt-3d" type="button"
+                      class="gf-glass-inset h-full flex-1 cursor-pointer rounded-[4px] text-[8px] font-semibold text-[#94A3B8] hover:text-white transition"
+                      title="Enable Per-character 3D on Text Layer">Per-Char 3D</button>
+                    <button id="btn-rig-opt-wiggly" type="button"
+                      class="gf-glass-inset h-full flex-1 cursor-pointer rounded-[4px] text-[8px] font-semibold text-[#94A3B8] hover:text-white transition"
+                      title="Stack AE Wiggly Selector on Animator">Wiggly</button>
+                    <button id="btn-rig-opt-blur" type="button"
+                      class="gf-glass-inset h-full flex-1 cursor-pointer rounded-[4px] text-[8px] font-semibold text-[#94A3B8] hover:text-white transition"
+                      title="Toggle Animator Blur (0 / 16px)">Blur</button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Scrubbable Numeric Cards -->
+                <div id="rig-params-grid" class="grid grid-cols-2 gap-1.5 shrink-0"></div>
+
+                <!-- Live Rig Summary / Copy Trigger -->
+                <div id="rig-status-line"
+                  class="font-mono-gf cursor-pointer truncate px-0.5 text-[8.5px] text-[#94A3B8] hover:text-white transition"
+                  title="Click to copy compiled expression">
+                  textanimator · normal · animator
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="flex h-[32px] shrink-0 items-center">
+                  <button id="btn-rig-save" type="button" aria-label="Save custom rig preset"
+                    class="gf-glass-inset mr-1.5 flex h-full w-[28px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#CBD5E1] hover:border-white/30 hover:text-white transition"
+                    title="Save current rig settings to Saved tab">
+                    <svg viewBox="0 0 14 14" class="h-[11px] w-[11px]" fill="none" stroke="currentColor" stroke-width="1.35"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 2 H11 V12 L7 9.4 L3 12 Z" />
+                    </svg>
+                  </button>
+                  <div class="gf-glass-inset mr-1.5 flex h-full w-[72px] shrink-0 overflow-hidden rounded-[4px] p-[1px]">
+                    <button id="btn-rig-out-expr" type="button"
+                      class="gf-btn-active flex-1 cursor-pointer rounded-[3px] text-[8.5px] transition"
+                      title="Apply as live After Effects expression">Expr</button>
+                    <button id="btn-rig-out-bake" type="button"
+                      class="flex-1 cursor-pointer rounded-[3px] text-[8.5px] text-[#94A3B8] hover:text-white transition"
+                      title="Bake rig into editable After Effects keyframes">Bake</button>
+                  </div>
+                  <button id="btn-rig-apply" type="button"
+                    class="gf-btn-primary mr-1.5 flex h-full flex-1 cursor-pointer items-center justify-center rounded-[4px] text-[10.5px] font-semibold">
+                    Apply Normal
+                  </button>
+                  <button id="btn-rig-clear" type="button" aria-label="Clear motion rig from selected layers"
+                    class="gf-glass-inset flex h-full w-[28px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#F87171] hover:border-[#F87171]/60 hover:text-white transition"
+                    title="Clear rig expressions or animators from selected AE layers">
+                    <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.4"
+                      stroke-linecap="round">
+                      <path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preset Browser Column -->
+              <div class="gf-rig-browser">
+                <div class="flex h-[24px] shrink-0 items-center">
+                  <div class="gf-glass-inset relative flex h-full flex-1 min-w-0 items-center rounded-[4px] px-2">
+                    <svg viewBox="0 0 14 14" class="mr-1.5 h-[10px] w-[10px] shrink-0 text-[#94A3B8]" fill="none"
+                      stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                      <circle cx="6" cy="6" r="4" />
+                      <path d="M9 9 L12.5 12.5" />
+                    </svg>
+                    <input id="input-rig-search" type="text" placeholder="Search 149 kinetic rigs..."
+                      class="w-full min-w-0 bg-transparent pr-4 text-[9.5px] text-white placeholder-[#94A3B8] outline-none" />
+                    <button id="btn-rig-search-clear" type="button" aria-label="Clear search"
+                      class="hidden absolute right-1.5 h-[14px] w-[14px] cursor-pointer items-center justify-center text-[9px] text-[#94A3B8] hover:text-white">×</button>
+                  </div>
+                </div>
+
+                <!-- Quick Category Strip (Invisible Scrollbar) -->
+                <div id="rig-cat-pills" class="flex shrink-0 items-center gap-1 overflow-x-auto overflow-y-hidden gf-scroll-invisible py-[1px]">
+                  <button type="button" data-rcat="all" class="gf-rig-pill is-active">All</button>
+                  <button type="button" data-rcat="textanimator" class="gf-rig-pill">Animator</button>
+                  <button type="button" data-rcat="text" class="gf-rig-pill">Text</button>
+                  <button type="button" data-rcat="motion" class="gf-rig-pill">Motion</button>
+                  <button type="button" data-rcat="physics" class="gf-rig-pill">Physics</button>
+                  <button type="button" data-rcat="transform" class="gf-rig-pill">Transform</button>
+                  <button type="button" data-rcat="effects" class="gf-rig-pill">Effects</button>
+                  <button type="button" data-rcat="glitch" class="gf-rig-pill">Glitch</button>
+                  <button type="button" data-rcat="fav" class="gf-rig-pill">Fav</button>
+                  <button type="button" data-rcat="custom" class="gf-rig-pill">Saved</button>
+                  <button type="button" data-rcat="recent" class="gf-rig-pill">Recent</button>
+                </div>
+
+                <!-- Preset List -->
+                <div id="rig-preset-list" class="flex flex-1 min-h-0 flex-col gap-1 overflow-y-auto overflow-x-hidden gf-scroll-invisible"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 6: RELATIVE CLIP MOTION PRESETS (Visible only when Schwi v2 is connected) -->
+          <section id="page-rel" class="hidden h-full flex-col gap-1.5 overflow-hidden">
+            <!-- Header -->
+            <header class="flex h-[28px] shrink-0 items-center justify-between gap-1.5">
+              <div class="flex min-w-0 items-center gap-1.5">
+                <span class="h-[6px] w-[6px] shrink-0 rounded-full bg-[#34D399]" aria-hidden="true"></span>
+                <span class="truncate text-[10.5px] font-semibold text-white">Clip Motion</span>
+                <span class="shrink-0 rounded-[3px] border border-[#34D399]/35 bg-[#34D399]/10 px-1 py-[1px] font-mono-gf text-[7px] font-semibold text-[#A7F3D0]">S2</span>
+              </div>
+              <button id="btn-rel-capture-toggle" type="button"
+                class="gf-glass-card flex h-[24px] shrink-0 cursor-pointer items-center gap-1 rounded-[4px] px-2 text-[8.5px] font-semibold text-[#7DD3FC] hover:border-[#38BDF8]/60 hover:text-white transition"
+                title="Rekam jarak relatif keyframe Scale / Position / Rotation / Anchor Point dari AE">
+                <svg viewBox="0 0 12 12" class="h-[9px] w-[9px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 2 V10 M2 6 H10" />
+                </svg>
+                <span>Capture</span>
+              </button>
+            </header>
+
+            <!-- Inline Capture Form -->
+            <div id="rel-capture-bar" class="gf-glass-card hidden shrink-0 flex-col gap-1.5 rounded-[5px] p-2">
+              <div class="flex items-center gap-1">
+                <label for="input-rel-name" class="sr-only">Nama preset gerak</label>
+                <input id="input-rel-name" type="text" placeholder="Nama preset gerak..."
+                  class="gf-glass-inset h-[22px] flex-1 min-w-0 rounded-[3px] px-2 text-[9px] text-white placeholder-[#94A3B8] outline-none focus:border-[#38BDF8]" />
+                <label for="sel-rel-cat" class="sr-only">Kategori preset</label>
+                <select id="sel-rel-cat" aria-label="Kategori preset"
+                  class="gf-glass-inset h-[22px] w-[62px] shrink-0 cursor-pointer rounded-[3px] px-1 text-[8.5px] font-semibold text-white outline-none">
+                  <option value="Zoom" class="bg-[#101725]">Zoom</option>
+                  <option value="Pan" class="bg-[#101725]">Pan</option>
+                  <option value="Impact" class="bg-[#101725]">Impact</option>
+                  <option value="Custom" class="bg-[#101725]">Custom</option>
+                </select>
+              </div>
+              <div class="flex h-[20px] items-center gap-1">
+                <span class="shrink-0 text-[7.5px] text-[#CBD5E1]">Patokan:</span>
+                <div class="gf-glass-inset flex h-full flex-1 overflow-hidden rounded-[3px] p-[1px]">
+                  <button type="button" data-rel-capbase="end" class="gf-btn-active flex-1 cursor-pointer rounded-[3px] text-[8px] font-semibold" title="Framing asli = Keyframe Akhir">End</button>
+                  <button type="button" data-rel-capbase="start" class="flex-1 cursor-pointer rounded-[3px] text-[8px] text-[#CBD5E1] hover:text-white" title="Framing asli = Keyframe Awal">Start</button>
+                  <button type="button" data-rel-capbase="neutral" class="flex-1 cursor-pointer rounded-[3px] text-[8px] text-[#CBD5E1] hover:text-white" title="Netral 100% / 0°">100%</button>
+                </div>
+                <button id="btn-rel-capture-save" type="button"
+                  class="gf-btn-primary h-full cursor-pointer rounded-[3px] px-2.5 text-[8.5px] font-semibold">Save</button>
+                <button id="btn-rel-capture-cancel" type="button" aria-label="Batal capture"
+                  class="h-full cursor-pointer px-1 text-[10px] text-[#CBD5E1] hover:text-white">×</button>
+              </div>
+            </div>
+
+            <!-- Live Relative Motion Preview -->
+            <div class="gf-glass-inset relative h-[82px] w-full shrink-0 overflow-hidden rounded-[5px]">
+              <canvas id="rel-preview-canvas" class="relative z-[1] block h-full w-full"></canvas>
+              <div class="gf-rel-preview-scrim pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[28px]" aria-hidden="true"></div>
+              <div class="pointer-events-none absolute left-1.5 right-1.5 top-1.5 z-10 flex items-center justify-between gap-1">
+                <div class="gf-glass-chip flex max-w-[66%] items-center px-1.5 py-[2px]">
+                  <span id="rel-hud-dot" class="mr-1 h-[5px] w-[5px] shrink-0 rounded-full bg-[#38BDF8]" aria-hidden="true"></span>
+                  <span id="rel-hud-name" class="truncate font-mono-gf text-[8px] text-[#F1F5F9]">Zoom In Punch</span>
+                </div>
+                <div class="pointer-events-auto flex items-center gap-1">
+                  <span id="rel-hud-dur" class="gf-glass-chip px-1 py-[2px] font-mono-gf text-[7.5px] text-[#E2E8F0]">0.55s</span>
+                  <button id="btn-rel-replay" type="button" aria-label="Putar ulang preview"
+                    class="gf-glass-chip flex h-[17px] w-[19px] cursor-pointer items-center justify-center text-[#E2E8F0] hover:text-white"
+                    title="Putar ulang preview">
+                    <svg viewBox="0 0 12 12" class="h-[8px] w-[8px]" fill="currentColor" aria-hidden="true">
+                      <path d="M3 2.2 L9.5 6 L3 9.8 Z" />
+                    </svg>
+                  </button>
+                  <button id="btn-rel-pause" type="button" aria-label="Jeda preview" aria-pressed="false"
+                    class="gf-glass-chip flex h-[17px] w-[19px] cursor-pointer items-center justify-center text-[#E2E8F0] hover:text-white"
+                    title="Jeda / lanjutkan preview">
+                    <svg id="rel-pause-icon" viewBox="0 0 12 12" class="h-[8px] w-[8px]" fill="currentColor" aria-hidden="true">
+                      <rect x="3" y="2.2" width="2" height="7.6" rx="0.4" />
+                      <rect x="7" y="2.2" width="2" height="7.6" rx="0.4" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="pointer-events-none absolute bottom-1 left-1.5 right-1.5 z-10 flex items-center justify-between">
+                <span id="rel-hud-props" class="font-mono-gf text-[7.5px] text-[#E2E8F0]">Scale</span>
+                <span id="rel-hud-base" class="font-mono-gf text-[7.5px] text-[#F1F5F9]">Base: End</span>
+              </div>
+            </div>
+
+            <!-- 3-Control Apply Bar -->
+            <div class="gf-glass-card flex shrink-0 flex-col gap-1.5 rounded-[5px] p-1.5">
+              <div class="flex h-[22px] items-center gap-1">
+                <div class="gf-glass-inset flex h-full flex-1 overflow-hidden rounded-[3px] p-[1px]">
+                  <button type="button" data-rel-target="autonull"
+                    class="gf-btn-active flex-1 cursor-pointer whitespace-nowrap rounded-[3px] px-1 text-[8px] font-semibold transition"
+                    title="Buat Null baru yang bersih (100% / 0°), parent clip ke Null, lalu apply di Null">Auto Null</button>
+                  <button type="button" data-rel-target="direct"
+                    class="flex-1 cursor-pointer whitespace-nowrap rounded-[3px] px-1 text-[8px] text-[#CBD5E1] hover:text-white transition"
+                    title="Terapkan relatif langsung ke clip/Null yang dipilih">Direct</button>
+                </div>
+                <div class="gf-glass-inset flex h-full flex-1 overflow-hidden rounded-[3px] p-[1px]">
+                  <button type="button" data-rel-base="end"
+                    class="gf-btn-active flex-1 cursor-pointer whitespace-nowrap rounded-[3px] px-1 text-[8px] font-semibold transition"
+                    title="Mendarat tepat di framing asli clip (terbaik untuk Intro / Zoom In)">End</button>
+                  <button type="button" data-rel-base="start"
+                    class="flex-1 cursor-pointer whitespace-nowrap rounded-[3px] px-1 text-[8px] text-[#CBD5E1] hover:text-white transition"
+                    title="Berangkat dari framing asli clip (terbaik untuk Outro / Zoom Out)">Start</button>
+                  <button type="button" data-rel-base="neutral"
+                    class="flex-1 cursor-pointer whitespace-nowrap rounded-[3px] px-1 text-[8px] text-[#CBD5E1] hover:text-white transition"
+                    title="Patokan nilai netral (Scale 100% / Rot 0°)">100%</button>
+                </div>
+              </div>
+              <div class="flex h-[20px] items-center gap-1.5">
+                <div id="rel-intensity-reset" class="flex flex-1 min-w-0 items-center gap-1.5" title="Klik 2× untuk reset 100%">
+                  <label for="rel-intensity-slider" class="shrink-0 text-[8px] font-semibold text-[#CBD5E1]">Power</label>
+                  <input id="rel-intensity-slider" aria-label="Motion intensity" type="range" min="0" max="200" step="5" value="100"
+                    class="gf-slider min-w-0 flex-1" />
+                  <span id="rel-intensity-val" class="w-[28px] shrink-0 text-right font-mono-gf text-[8px] font-semibold text-[#7DD3FC]">100%</span>
+                </div>
+                <label for="sel-rel-timing" class="sr-only">Timing mode</label>
+                <select id="sel-rel-timing" aria-label="Timing mode"
+                  title="Original / Panjang Layer / Marker M1-M2 / BPM Beat Schwi"
+                  class="gf-glass-inset h-full w-[58px] shrink-0 cursor-pointer rounded-[3px] px-1 text-[8px] font-semibold text-white outline-none">
+                  <option value="original" class="bg-[#101725]">Orig</option>
+                  <option value="layer" class="bg-[#101725]">Layer</option>
+                  <option value="marker" class="bg-[#101725]">Mark</option>
+                  <option value="beat" class="bg-[#101725]">Beat</option>
+                </select>
+              </div>
+              <div id="rel-prop-chips" class="flex items-center gap-1"></div>
+            </div>
+
+            <!-- Category Strip + Grid Zoom -->
+            <div class="flex h-[22px] shrink-0 items-center gap-1">
+              <div id="rel-cat-pills" class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overflow-y-hidden gf-scroll-invisible py-[1px]">
+                <button type="button" data-rel-cat="all" class="gf-rig-pill is-active">All</button>
+                <button type="button" data-rel-cat="fav" class="gf-rig-pill">Fav</button>
+                <button type="button" data-rel-cat="Zoom" class="gf-rig-pill">Zoom</button>
+                <button type="button" data-rel-cat="Pan" class="gf-rig-pill">Pan</button>
+                <button type="button" data-rel-cat="Impact" class="gf-rig-pill">Impact</button>
+                <button type="button" data-rel-cat="Custom" class="gf-rig-pill">Custom</button>
+              </div>
+              <div class="gf-glass-inset flex h-full shrink-0 items-center rounded-[3px] px-0.5"
+                title="Ubah ukuran kolom preset (Ctrl + Scroll)">
+                <button id="btn-rel-zoom-out" type="button" aria-label="Perkecil kartu preset"
+                  class="flex h-full w-[17px] cursor-pointer items-center justify-center text-[11px] font-bold text-[#CBD5E1] hover:text-white">−</button>
+                <span class="mx-0.5 h-[10px] w-[1px] bg-white/15" aria-hidden="true"></span>
+                <button id="btn-rel-zoom-in" type="button" aria-label="Perbesar kartu preset"
+                  class="flex h-full w-[17px] cursor-pointer items-center justify-center text-[11px] font-bold text-[#CBD5E1] hover:text-white">+</button>
+              </div>
+            </div>
+
+            <!-- Preset Grid (Responsive Rows & Columns) -->
+            <div id="rel-preset-list" class="gf-rel-grid gf-scroll-invisible flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-0.5"></div>
+
+            <!-- Inline Status / Error Feedback -->
+            <div id="rel-status-line" class="font-mono-gf shrink-0 truncate px-0.5 text-[8px] text-[#CBD5E1]" aria-live="polite" title="Status Clip Motion">
+              Siap · Pilih layer/keyframe lalu Apply atau Capture
+            </div>
+
+            <!-- Primary Apply CTA -->
+            <button id="btn-rel-apply" type="button"
+              class="gf-btn-primary flex h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[10px] font-semibold tracking-wide transition">
+              Apply Null · Zoom In Punch
+            </button>
+          </section>
+        </div>
+
+        <!-- Wide Split Resizer Handle -->
+        <div id="wide-resizer" class="gf-wide-resizer hidden shrink-0 items-center justify-center"
+          title="Drag to adjust width between Graph &amp; Presets (double-click to reset)">
+          <div class="gf-wide-resizer-grip"></div>
+        </div>
+
+        <!-- Right Edge Trigger for Hover Preset Drawer -->
+        <div id="preset-hover-trigger" class="gf-preset-hover-trigger hidden" title="Hover to open presets">
+          <span class="gf-preset-hover-pill"></span>
+        </div>
+
+        <!-- Wide Split / Hover Drawer Preset List -->
+        <aside id="wide-presets-dock" class="gf-wide-presets-dock hidden flex-1 min-w-0 flex-col overflow-hidden">
+          <div class="mb-1 flex h-[28px] shrink-0 items-center">
+            <div class="gf-glass-inset mr-1 flex h-full flex-1 min-w-0 items-center rounded-[4px] px-2">
+              <svg viewBox="0 0 14 14" class="mr-1.5 h-[10px] w-[10px] shrink-0 text-[#94A3B8]" fill="none"
+                stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <circle cx="6" cy="6" r="4" />
+                <path d="M9 9 L12.5 12.5" />
+              </svg>
+              <input id="input-wide-search" aria-label="Search quick presets" type="text"
+                placeholder="Search presets..."
+                class="w-full min-w-0 bg-transparent text-[9.5px] text-white placeholder-[#94A3B8] outline-none" />
+            </div>
+            <div class="gf-glass-inset flex h-full shrink-0 items-center rounded-[4px] px-0.5"
+              title="Zoom preset tiles (Ctrl + Scroll)">
+              <button id="btn-wide-zoom-out" aria-label="Zoom out quick presets"
+                class="flex h-full w-[19px] cursor-pointer items-center justify-center text-[11px] font-bold text-[#94A3B8] hover:text-white">−</button>
+              <span class="mx-0.5 h-[12px] w-[1px] bg-white/10"></span>
+              <button id="btn-wide-zoom-in" aria-label="Zoom in quick presets"
+                class="flex h-full w-[19px] cursor-pointer items-center justify-center text-[11px] font-bold text-[#94A3B8] hover:text-white">+</button>
+            </div>
+          </div>
+          <div id="wide-category-row"
+            class="gf-glass-inset mb-1.5 flex h-[20px] shrink-0 items-center justify-between rounded-[3px] px-2">
+            <span class="mr-1.5 text-[8px] text-[#94A3B8]">Category</span>
+            <div class="relative flex flex-1 items-center justify-end">
+              <select id="select-wide-category" aria-label="Filter quick presets by category"
+                class="gf-select w-full cursor-pointer text-right text-[8.5px] font-semibold text-white">
+                <option value="" class="bg-[#101725]">All Categories</option>
+              </select>
+              <svg viewBox="0 0 10 6" class="pointer-events-none absolute right-0 h-[5px] w-[8px] text-[#94A3B8]"
+                fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <path d="M1 1 L5 5 L9 1" />
+              </svg>
+            </div>
+          </div>
+          <div id="wide-preset-grid"
+            class="gf-glass-card gf-preset-grid gf-scroll-invisible flex-1 min-h-0 overflow-y-auto rounded-[4px] p-1.5"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Preset Hover Preview Floating Panel -->
+  <div id="preset-hover-preview" aria-hidden="true"
+    class="gf-preset-preview gf-glass-card pointer-events-none fixed z-[55] w-[168px] rounded-[7px] p-2 shadow-2xl">
+    <div class="mb-1.5 flex items-center justify-between">
+      <div class="flex min-w-0 items-center">
+        <span id="preview-dot" class="mr-1.5 h-[6px] w-[6px] shrink-0 rounded-full bg-[#2589FF]"></span>
+        <span id="preview-name" class="truncate text-[10px] font-semibold text-white">Ease</span>
+      </div>
+      <span id="preview-category"
+        class="ml-1 hidden shrink-0 rounded-[3px] bg-white/10 px-1 py-0.5 text-[7.5px] font-medium text-[#CBD5E1]"></span>
+    </div>
+    <div class="gf-glass-inset mb-1.5 flex items-center justify-between rounded-[5px] p-1.5">
+      <svg id="preview-svg" viewBox="0 0 120 120" class="h-[120px] w-[120px] shrink-0 overflow-visible">
+        <defs>
+          <linearGradient id="preview-area-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="preview-grad-top" offset="0%" stop-color="#2589FF" stop-opacity="0.32" />
+            <stop id="preview-grad-bot" offset="100%" stop-color="#2589FF" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+        <g stroke="rgba(255,255,255,0.07)" stroke-width="0.75">
+          <line x1="12" y1="12" x2="108" y2="12" />
+          <line x1="12" y1="36" x2="108" y2="36" />
+          <line x1="12" y1="60" x2="108" y2="60" />
+          <line x1="12" y1="84" x2="108" y2="84" />
+          <line x1="12" y1="108" x2="108" y2="108" />
+          <line x1="12" y1="12" x2="12" y2="108" />
+          <line x1="36" y1="12" x2="36" y2="108" />
+          <line x1="60" y1="12" x2="60" y2="108" />
+          <line x1="84" y1="12" x2="84" y2="108" />
+          <line x1="108" y1="12" x2="108" y2="108" />
+        </g>
+        <line x1="12" y1="108" x2="108" y2="12" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"
+          stroke-dasharray="2.5 2.5" />
+        <path id="preview-area" d="" fill="url(#preview-area-grad)" />
+        <g id="preview-handles"></g>
+        <path id="preview-path" d="" fill="none" stroke="#2589FF" stroke-width="2.1" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <circle id="preview-play-dot" cx="12" cy="108" r="3" fill="#FFFFFF" stroke="#2589FF" stroke-width="1.5" />
+      </svg>
+      <div
+        class="ml-1.5 flex h-[112px] w-[14px] shrink-0 flex-col items-center justify-between rounded-[3px] bg-black/30 py-1.5">
+        <div class="relative h-full w-[4px] rounded-full bg-white/10">
+          <div id="preview-motion-dot"
+            class="absolute left-1/2 h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-[#38BDF8] shadow-[0_0_6px_rgba(56,189,248,0.85)]"
+            style="bottom: 0%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center justify-between text-[8px] text-[#94A3B8]">
+      <span id="preview-tag" class="truncate">42% · 58%</span>
+      <span id="preview-meta" class="ml-1 shrink-0 font-mono text-[7.5px] text-[#CBD5E1]"></span>
+    </div>
+  </div>
+
+  <!-- Preset Right-Click Context Menu -->
+  <div id="preset-context-menu"
+    class="fixed z-50 hidden w-[190px] select-none rounded-[6px] border border-white/15 bg-[#151821]/95 py-1 text-[10px] text-[#E2E8F0] shadow-2xl backdrop-blur-md">
+    <div class="flex items-center px-2.5 py-1.5 text-[9.5px] text-[#94A3B8]">
+      <svg viewBox="0 0 8 12" class="mr-1.5 h-[10px] w-[6px] shrink-0 text-white/30" fill="currentColor">
+        <circle cx="2" cy="2" r="1" />
+        <circle cx="6" cy="2" r="1" />
+        <circle cx="2" cy="6" r="1" />
+        <circle cx="6" cy="6" r="1" />
+        <circle cx="2" cy="10" r="1" />
+        <circle cx="6" cy="10" r="1" />
+      </svg>
+      <span id="ctx-preset-dot" class="mr-1.5 h-[7px] w-[7px] shrink-0 rounded-full bg-[#2589FF]"></span>
+      <span id="ctx-preset-name" class="truncate font-medium text-[#CBD5E1]">Preset</span>
+    </div>
+
+    <div id="ctx-rename-row" class="hidden items-center px-2 pb-1.5">
+      <input id="ctx-rename-input" type="text" placeholder="Preset name..."
+        class="gf-glass-inset mr-1 flex-1 min-w-0 rounded-[3px] px-1.5 py-1 text-[9.5px] text-white outline-none focus:border-[#2589FF]" />
+      <button id="ctx-rename-save"
+        class="gf-btn-primary cursor-pointer rounded-[3px] px-2 py-1 text-[9px] font-semibold">OK</button>
+    </div>
+
+    <div class="my-0.5 h-[1px] bg-white/10"></div>
+
+    <button data-ctx-action="apply"
+      class="flex w-full cursor-pointer items-center px-2.5 py-1.5 text-left hover:bg-white/10">
+      <svg viewBox="0 0 12 12" class="mr-2 h-[11px] w-[11px] shrink-0 text-[#2589FF]" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 6.5 L4.8 9.2 L10 3" />
+      </svg>
+      <span class="font-semibold text-white">Apply</span>
+    </button>
+
+    <button data-ctx-action="fav"
+      class="flex w-full cursor-pointer items-center px-2.5 py-1.5 text-left hover:bg-white/10">
+      <svg viewBox="0 0 12 12" class="mr-2 h-[11px] w-[11px] shrink-0 text-[#94A3B8]" fill="none" stroke="currentColor"
+        stroke-width="1.2" stroke-linejoin="round">
+        <path d="M6 1.2 L7.4 4.2 L10.7 4.7 L8.3 7 L8.9 10.2 L6 8.6 L3.1 10.2 L3.7 7 L1.3 4.7 L4.6 4.2 Z" />
+      </svg>
+      <span id="ctx-fav-label">Add to Favorites</span>
+    </button>
+
+    <button data-ctx-action="category"
+      class="flex w-full cursor-pointer items-center justify-between px-2.5 py-1.5 text-left hover:bg-white/10">
+      <span class="flex items-center">
+        <svg viewBox="0 0 14 14" class="mr-2 h-[11px] w-[11px] shrink-0 text-[#94A3B8]" fill="none"
+          stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M1.5 3.5 H5.5 L7 5 H12.5 V11.5 H1.5 Z" />
+        </svg>
+        <span>Move to Category...</span>
+      </span>
+      <svg viewBox="0 0 6 10" class="h-[8px] w-[5px] text-[#64748B]" fill="none" stroke="currentColor"
+        stroke-width="1.4" stroke-linecap="round">
+        <path d="M1 1 L5 5 L1 9" />
+      </svg>
+    </button>
+
+    <div id="ctx-category-panel" class="hidden border-y border-white/10 bg-black/25 px-2 py-1.5">
+      <div id="ctx-category-list" class="mb-1.5 max-h-[96px] overflow-y-auto gf-scroll space-y-0.5"></div>
+      <div class="flex items-center">
+        <input id="ctx-category-input" type="text" placeholder="New category..."
+          class="gf-glass-inset mr-1 flex-1 min-w-0 rounded-[3px] px-1.5 py-0.5 text-[9px] text-white outline-none focus:border-[#2589FF]" />
+        <button id="ctx-category-save"
+          class="gf-btn-primary cursor-pointer rounded-[3px] px-1.5 py-0.5 text-[8.5px] font-semibold">Set</button>
+      </div>
+    </div>
+
+    <button data-ctx-action="rename"
+      class="flex w-full cursor-pointer items-center px-2.5 py-1.5 text-left hover:bg-white/10">
+      <svg viewBox="0 0 14 14" class="mr-2 h-[11px] w-[11px] shrink-0 text-[#94A3B8]" fill="none" stroke="currentColor"
+        stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 2.5 L11.5 5.5 L5 12 H2 V9 Z" />
+      </svg>
+      <span>Rename</span>
+    </button>
+
+    <button data-ctx-action="duplicate"
+      class="flex w-full cursor-pointer items-center px-2.5 py-1.5 text-left hover:bg-white/10">
+      <svg viewBox="0 0 14 14" class="mr-2 h-[11px] w-[11px] shrink-0 text-[#94A3B8]" fill="none" stroke="currentColor"
+        stroke-width="1.2" stroke-linejoin="round">
+        <rect x="4.5" y="4.5" width="7.5" height="7.5" rx="1" />
+        <path d="M2 9.5 V2.5 C2 2.2 2.2 2 2.5 2 H9.5" />
+      </svg>
+      <span>Duplicate</span>
+    </button>
+
+    <div class="my-1 h-[1px] bg-white/10"></div>
+
+    <div id="ctx-color-swatches" class="flex items-center justify-between px-2.5 py-1.5">
+      <button data-ctx-color="#2589FF" aria-label="Blue"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#2589FF] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+      <button data-ctx-color="#EF4444" aria-label="Red"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#EF4444] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+      <button data-ctx-color="#F59E0B" aria-label="Orange"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#F59E0B] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+      <button data-ctx-color="#22C55E" aria-label="Green"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#22C55E] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+      <button data-ctx-color="#06B6D4" aria-label="Cyan"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#06B6D4] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+      <button data-ctx-color="#A855F7" aria-label="Purple"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#A855F7] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+      <button data-ctx-color="#EC4899" aria-label="Pink"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#EC4899] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+      <button data-ctx-color="#E5E7EB" aria-label="White"
+        class="h-[14px] w-[14px] cursor-pointer rounded-full bg-[#E5E7EB] ring-offset-1 ring-offset-[#151821] hover:ring-1 hover:ring-white"></button>
+    </div>
+
+    <button data-ctx-action="custom-color"
+      class="flex w-full cursor-pointer items-center px-2.5 py-1.5 text-left hover:bg-white/10">
+      <svg viewBox="0 0 14 14" class="mr-2 h-[11px] w-[11px] shrink-0 text-[#94A3B8]" fill="none" stroke="currentColor"
+        stroke-width="1.2">
+        <circle cx="7" cy="7" r="5.2" />
+        <circle cx="5.2" cy="5.5" r="0.8" fill="currentColor" />
+        <circle cx="8.5" cy="5" r="0.8" fill="currentColor" />
+        <circle cx="9.2" cy="8.2" r="0.8" fill="currentColor" />
+      </svg>
+      <span>Custom Color...</span>
+    </button>
+    <input id="ctx-color-picker" type="color" class="sr-only" />
+
+    <div class="my-1 h-[1px] bg-white/10"></div>
+
+    <button id="ctx-btn-remove" data-ctx-action="remove"
+      class="flex w-full cursor-pointer items-center px-2.5 py-1.5 text-left text-[#EF4444] hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40">
+      <svg viewBox="0 0 14 14" class="mr-2 h-[11px] w-[11px] shrink-0" fill="none" stroke="currentColor"
+        stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 4 H11.5 M5 4 V2.5 H9 V4 M4 4 L4.5 11.5 H9.5 L10 4" />
+      </svg>
+      <span>Remove</span>
+    </button>
+  </div>
+
+  <script src="./csinterface-lite.js"></script>
+  <script src="./app.js"></script>
+  <script src="./motion-lab.js"></script>
+  <script src="./rel-presets.js"></script>
+</body>
+
+</html>

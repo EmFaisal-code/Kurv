@@ -1,0 +1,1110 @@
+[
+  {
+    "uid": "textanimator:Bounce Drop",
+    "cat": "textanimator",
+    "name": "Bounce Drop",
+    "desc": "Per-character vertical drop with damped spring bounce",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posY", "label": "Drop Y", "min": -600, "max": 600, "default": -140, "step": 10 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "posY", "param_sign": 1, "value": [0, -140] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Bounce Slide",
+    "cat": "textanimator",
+    "name": "Bounce Slide",
+    "desc": "Per-character horizontal slide with elastic rebound",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posX", "label": "Slide X", "min": -600, "max": 600, "default": -160, "step": 10 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "x", "param": "posX", "param_sign": 1, "value": [-160, 0] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Bounce Scale",
+    "cat": "textanimator",
+    "name": "Bounce Scale",
+    "desc": "Characters pop from Start Scale to 100% with elastic overshoot",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "startScale", "label": "Start Scale", "min": 0, "max": 250, "default": 0, "step": 5 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "scale", "axis": null, "param": "startScale", "param_sign": 1, "value": [0, 0] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Bounce Rotation",
+    "cat": "textanimator",
+    "name": "Bounce Rotation",
+    "desc": "Characters swing into place with damped pendulum bounce",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "rotation", "label": "Angle", "min": -180, "max": 180, "default": 65, "step": 5 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "rotation", "axis": null, "param": "rotation", "param_sign": 1, "value": 65 },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Bounce Skew",
+    "cat": "textanimator",
+    "name": "Bounce Skew",
+    "desc": "Kinetic slant snap-in with elastic skew rebound",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "skew", "label": "Skew Angle", "min": -70, "max": 70, "default": 34, "step": 2 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "skew", "axis": null, "param": "skew", "param_sign": 1, "value": 34 },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Bounce Diagonal",
+    "cat": "textanimator",
+    "name": "Bounce Diagonal",
+    "desc": "Diagonal swoop-in with synchronized X and Y spring bounce",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "pos", "label": "Diagonal XY", "min": -500, "max": 500, "default": -110, "step": 10 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "xy", "param": "pos", "param_sign": 1, "value": [-110, -110] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Bounce Spin",
+    "cat": "textanimator",
+    "name": "Bounce Spin",
+    "desc": "Combined drop and rotation spin with elastic landing",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posY", "label": "Drop Y", "min": -500, "max": 500, "default": -100, "step": 10 },
+      { "name": "rotation", "label": "Spin Angle", "min": -180, "max": 180, "default": 45, "step": 5 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "posY", "param_sign": 1, "value": [0, -100] },
+      { "prop_type": "rotation", "axis": null, "param": "rotation", "param_sign": 1, "value": 45 },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Bounce Full",
+    "cat": "textanimator",
+    "name": "Bounce Full",
+    "desc": "Full kinetic reveal combining Position, Rotation, Scale, and Opacity",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posY", "label": "Rise Y", "min": -400, "max": 400, "default": 90, "step": 10 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 2.6, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.2, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "posY", "param_sign": 1, "value": [0, 90] },
+      { "prop_type": "rotation", "axis": null, "param": null, "param_sign": 1, "value": 30 },
+      { "prop_type": "scale", "axis": null, "param": null, "param_sign": 1, "value": [0, 0] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Elastic Snap",
+    "cat": "textanimator",
+    "name": "Elastic Snap",
+    "desc": "High-energy rubbery spring with extended multi-bounce oscillations",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posY", "label": "Snap Y", "min": -600, "max": 600, "default": -140, "step": 10 },
+      { "name": "freq", "label": "Frequency", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 10, "default": 2.8, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "posY", "param_sign": 1, "value": [0, -140] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "bounce_spring"
+  },
+  {
+    "uid": "textanimator:Overshoot Rise",
+    "cat": "textanimator",
+    "name": "Overshoot Rise",
+    "desc": "Snappy rise past baseline with controlled overshoot settle",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posY", "label": "Rise Y", "min": -600, "max": 600, "default": 120, "step": 10 },
+      { "name": "overshoot", "label": "Overshoot", "min": 5, "max": 80, "default": 30, "step": 5 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "posY", "param_sign": 1, "value": [0, 120] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "overshoot_rise"
+  },
+  {
+    "uid": "textanimator:Gravity Drop",
+    "cat": "textanimator",
+    "name": "Gravity Drop",
+    "desc": "Parabolic free-fall acceleration with crisp floor impact rebound",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "dropHeight", "label": "Height", "min": 20, "max": 600, "default": 160, "step": 10 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "dropHeight", "param_sign": -1, "value": [0, -160] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "gravity_drop"
+  },
+  {
+    "uid": "textanimator:Smooth Fade",
+    "cat": "textanimator",
+    "name": "Smooth Fade",
+    "desc": "Editorial ease-in-out fade with subtle vertical glide",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posY", "label": "Glide Y", "min": -300, "max": 300, "default": 35, "step": 5 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "posY", "param_sign": 1, "value": [0, 35] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "smooth_fade"
+  },
+  {
+    "uid": "textanimator:Tracking Expand",
+    "cat": "textanimator",
+    "name": "Tracking Expand",
+    "desc": "Cinematic letter-spacing pull-in with smooth cubic settle",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "tracking", "label": "Tracking", "min": -100, "max": 200, "default": 45, "step": 5 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.25, "default": 0.02, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "tracking", "axis": null, "param": "tracking", "param_sign": 1, "value": 45 },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "tracking_expand"
+  },
+  {
+    "uid": "textanimator:Spiral Reveal",
+    "cat": "textanimator",
+    "name": "Spiral Reveal",
+    "desc": "Characters spiral and scale cleanly into alignment",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "radius", "label": "Radius", "min": 20, "max": 400, "default": 140, "step": 10 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "spiral", "param": "radius", "param_sign": 1, "value": [140, -70] },
+      { "prop_type": "rotation", "axis": null, "param": null, "param_sign": 1, "value": 360 },
+      { "prop_type": "scale", "axis": null, "param": null, "param_sign": 1, "value": [0, 0] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "smooth_fade"
+  },
+  {
+    "uid": "textanimator:Roll In",
+    "cat": "textanimator",
+    "name": "Roll In",
+    "desc": "Characters roll horizontally into place with cubic deceleration",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "distance", "label": "Distance", "min": 40, "max": 600, "default": 240, "step": 10 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.3, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "x", "param": "distance", "param_sign": -1, "value": [-240, 0] },
+      { "prop_type": "rotation", "axis": null, "param": null, "param_sign": 1, "value": -360 },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "tracking_expand"
+  },
+  {
+    "uid": "textanimator:Stomp Impact",
+    "cat": "textanimator",
+    "name": "Stomp Impact",
+    "desc": "Bold kinetic slam scaling down from oversized to 100%",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "startScale", "label": "Slam Scale", "min": 120, "max": 450, "default": 260, "step": 10 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.25, "default": 0.02, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "scale", "axis": null, "param": "startScale", "param_sign": 1, "value": [260, 260] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "tracking_expand"
+  },
+  {
+    "uid": "textanimator:Cyber Stutter",
+    "cat": "textanimator",
+    "name": "Cyber Stutter",
+    "desc": "Stepped digital glitch stutter popping cleanly into place",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "posY", "label": "Offset Y", "min": -300, "max": 300, "default": -80, "step": 10 },
+      { "name": "speed", "label": "Stutter Hz", "min": 4, "max": 40, "default": 18, "step": 2 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.25, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "posY", "param_sign": 1, "value": [0, -80] },
+      { "prop_type": "scale", "axis": null, "param": null, "param_sign": 1, "value": [50, 50] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "stutter_pop"
+  },
+  {
+    "uid": "textanimator:Liquid Jelly",
+    "cat": "textanimator",
+    "name": "Liquid Jelly",
+    "desc": "Per-character squash and stretch elastic jelly pop",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 1, "max": 10, "default": 3.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.1 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.25, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "scale", "axis": null, "param": null, "param_sign": 1, "value": [160, 40] },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "jelly_pop"
+  },
+  {
+    "uid": "textanimator:Shatter Out",
+    "cat": "textanimator",
+    "name": "Shatter Out",
+    "desc": "Characters accelerate outward and scatter apart",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "force", "label": "Force", "min": 40, "max": 600, "default": 200, "step": 10 },
+      { "name": "delay", "label": "Stagger", "min": 0, "max": 0.25, "default": 0.03, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "shatter", "param": "force", "param_sign": 1, "value": [140, -80] },
+      { "prop_type": "rotation", "axis": null, "param": null, "param_sign": 1, "value": 45 },
+      { "prop_type": "opacity", "axis": null, "param": null, "param_sign": 1, "value": 0 }
+    ],
+    "template": "shatter_out"
+  },
+  {
+    "uid": "textanimator:Wave Float",
+    "cat": "textanimator",
+    "name": "Wave Float",
+    "desc": "Continuous per-character sinusoidal wave motion",
+    "targets": ["animator"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "waveHeight", "label": "Height", "min": -200, "max": 200, "default": 36, "step": 2 },
+      { "name": "waveSpeed", "label": "Speed", "min": 0.2, "max": 8, "default": 1.8, "step": 0.1 },
+      { "name": "delay", "label": "Phase Lag", "min": 0, "max": 0.3, "default": 0.08, "step": 0.01 }
+    ],
+    "animator_props": [
+      { "prop_type": "position", "axis": "y", "param": "waveHeight", "param_sign": 1, "value": [0, 36] }
+    ],
+    "template": "wave_float"
+  },
+  {
+    "uid": "text:Typewriter",
+    "cat": "text",
+    "name": "Typewriter",
+    "desc": "Character-by-character typing fitted to layer or marker window",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "cursorStyle", "label": "Cursor (0-2)", "min": 0, "max": 2, "default": 1, "step": 1 },
+      { "name": "blinkHz", "label": "Blink Hz", "min": 0.5, "max": 8, "default": 2.5, "step": 0.5 }
+    ],
+    "animator_props": [],
+    "template": "typewriter"
+  },
+  {
+    "uid": "text:Word by Word",
+    "cat": "text",
+    "name": "Word by Word",
+    "desc": "Reveals complete words sequentially across active window",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "easePower", "label": "Ease Power", "min": 1, "max": 4, "default": 1, "step": 0.5 }
+    ],
+    "animator_props": [],
+    "template": "word_by_word"
+  },
+  {
+    "uid": "text:Number Counter",
+    "cat": "text",
+    "name": "Number Counter",
+    "desc": "Smooth cubic-eased number counter from Start to End",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "startVal", "label": "Start", "min": -99999, "max": 99999, "default": 0, "step": 10 },
+      { "name": "endVal", "label": "End", "min": -99999, "max": 99999, "default": 1000, "step": 10 },
+      { "name": "decimals", "label": "Decimals", "min": 0, "max": 4, "default": 0, "step": 1 }
+    ],
+    "animator_props": [],
+    "template": "number_counter"
+  },
+  {
+    "uid": "text:Currency Counter",
+    "cat": "text",
+    "name": "Currency Counter",
+    "desc": "Formatted currency counter with thousands commas",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "endVal", "label": "End Value", "min": 10, "max": 999999, "default": 10000, "step": 100 },
+      { "name": "prefix", "label": "Symbol (1-3)", "min": 1, "max": 3, "default": 1, "step": 1 }
+    ],
+    "animator_props": [],
+    "template": "currency_counter"
+  },
+  {
+    "uid": "text:Bounce Counter",
+    "cat": "text",
+    "name": "Bounce Counter",
+    "desc": "Numeric counter with elastic overshoot settling on target",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "endVal", "label": "Target", "min": 10, "max": 99999, "default": 500, "step": 10 },
+      { "name": "overshoot", "label": "Overshoot %", "min": 5, "max": 60, "default": 25, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "bounce_counter"
+  },
+  {
+    "uid": "text:Percentage",
+    "cat": "text",
+    "name": "Percentage",
+    "desc": "Clean 0% to 100% eased percentage readout",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "easePower", "label": "Ease Power", "min": 1, "max": 5, "default": 2.5, "step": 0.5 }
+    ],
+    "animator_props": [],
+    "template": "percentage"
+  },
+  {
+    "uid": "text:Countdown Timer",
+    "cat": "text",
+    "name": "Countdown Timer",
+    "desc": "MM:SS digital countdown from Total Seconds to 00:00",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "totalSec", "label": "Total Sec", "min": 5, "max": 3600, "default": 60, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "countdown_timer"
+  },
+  {
+    "uid": "text:Stopwatch",
+    "cat": "text",
+    "name": "Stopwatch",
+    "desc": "MM:SS.ms digital stopwatch counting cleanly to Stop At",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "stopAt", "label": "Stop Sec", "min": 1, "max": 600, "default": 10, "step": 1 }
+    ],
+    "animator_props": [],
+    "template": "stopwatch"
+  },
+  {
+    "uid": "text:Text Decode",
+    "cat": "text",
+    "name": "Text Decode",
+    "desc": "Deterministic cyber scramble resolving into final text",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "scrambleFps", "label": "Scramble FPS", "min": 6, "max": 60, "default": 24, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "text_decode"
+  },
+  {
+    "uid": "text:Redacted Reveal",
+    "cat": "text",
+    "name": "Redacted Reveal",
+    "desc": "Censored symbol blocks unveiling original text cleanly",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "symbol", "label": "Symbol (1-4)", "min": 1, "max": 4, "default": 1, "step": 1 }
+    ],
+    "animator_props": [],
+    "template": "redacted_reveal"
+  },
+  {
+    "uid": "text:Slot Machine",
+    "cat": "text",
+    "name": "Slot Machine",
+    "desc": "Spinning character tumblers locking left-to-right",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "spinFps", "label": "Spin FPS", "min": 8, "max": 60, "default": 22, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "slot_machine"
+  },
+  {
+    "uid": "text:Ellipsis Loader",
+    "cat": "text",
+    "name": "Ellipsis Loader",
+    "desc": "Animated loading dots cycling after source text",
+    "targets": ["sourceText"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "speed", "label": "Dot Hz", "min": 0.5, "max": 10, "default": 3, "step": 0.5 }
+    ],
+    "animator_props": [],
+    "template": "ellipsis_loader"
+  },
+  {
+    "uid": "motion:Wiggle",
+    "cat": "motion",
+    "name": "Wiggle",
+    "desc": "Organic Perlin wiggle on Position, Rotation, Scale, or Opacity",
+    "targets": ["position", "rotation", "scale", "opacity"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 20, "default": 3, "step": 0.2 },
+      { "name": "amp", "label": "Amplitude", "min": 1, "max": 300, "default": 28, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "wiggle_clean"
+  },
+  {
+    "uid": "motion:X-Axis Wiggle",
+    "cat": "motion",
+    "name": "X-Axis Wiggle",
+    "desc": "Horizontal-only Perlin wiggle locked cleanly to X axis",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 20, "default": 3.5, "step": 0.2 },
+      { "name": "amp", "label": "Amplitude X", "min": 1, "max": 300, "default": 35, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "wiggle_x"
+  },
+  {
+    "uid": "motion:Y-Axis Wiggle",
+    "cat": "motion",
+    "name": "Y-Axis Wiggle",
+    "desc": "Vertical-only Perlin wiggle locked cleanly to Y axis",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 20, "default": 3.5, "step": 0.2 },
+      { "name": "amp", "label": "Amplitude Y", "min": 1, "max": 300, "default": 35, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "wiggle_y"
+  },
+  {
+    "uid": "motion:Jumpy Wiggle",
+    "cat": "motion",
+    "name": "Jumpy Wiggle",
+    "desc": "Posterized stop-motion stepped wiggle at custom FPS",
+    "targets": ["position", "rotation", "scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "fps", "label": "Step FPS", "min": 2, "max": 24, "default": 8, "step": 1 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 15, "default": 4, "step": 0.5 },
+      { "name": "amp", "label": "Amplitude", "min": 2, "max": 250, "default": 32, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "wiggle_jumpy"
+  },
+  {
+    "uid": "motion:Snapping Wiggle",
+    "cat": "motion",
+    "name": "Snapping Wiggle",
+    "desc": "Quantized wiggle snapping strictly to pixel grid steps",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 15, "default": 4, "step": 0.5 },
+      { "name": "gridSize", "label": "Grid px", "min": 4, "max": 120, "default": 24, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "wiggle_grid"
+  },
+  {
+    "uid": "motion:Impact Shake",
+    "cat": "motion",
+    "name": "Impact Shake",
+    "desc": "High-energy decaying camera or layer impact shake",
+    "targets": ["position", "rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 2, "max": 30, "default": 14, "step": 1 },
+      { "name": "amp", "label": "Intensity", "min": 2, "max": 300, "default": 45, "step": 5 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4, "step": 0.2 }
+    ],
+    "animator_props": [],
+    "template": "impact_shake"
+  },
+  {
+    "uid": "motion:Handheld Camera",
+    "cat": "motion",
+    "name": "Handheld Camera",
+    "desc": "Realistic dual-octave organic camera drift and micro-shake",
+    "targets": ["position", "rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "speed", "label": "Speed", "min": 0.2, "max": 5, "default": 1.0, "step": 0.1 },
+      { "name": "amp", "label": "Intensity", "min": 2, "max": 150, "default": 24, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "handheld_cam"
+  },
+  {
+    "uid": "motion:Float Hover",
+    "cat": "motion",
+    "name": "Float Hover",
+    "desc": "Smooth ambient sine levitation on Position or Rotation",
+    "targets": ["position", "rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.1, "max": 5, "default": 0.8, "step": 0.1 },
+      { "name": "amp", "label": "Amplitude", "min": 1, "max": 200, "default": 22, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "float_hover"
+  },
+  {
+    "uid": "motion:Friction Slide",
+    "cat": "motion",
+    "name": "Friction Slide",
+    "desc": "Smooth exponential friction slide-in settling cleanly to rest",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "distance", "label": "Slide X", "min": -800, "max": 800, "default": -260, "step": 10 },
+      { "name": "friction", "label": "Friction", "min": 1.5, "max": 12, "default": 5.0, "step": 0.2 }
+    ],
+    "animator_props": [],
+    "template": "friction_slide"
+  },
+  {
+    "uid": "motion:Wind Sway",
+    "cat": "motion",
+    "name": "Wind Sway",
+    "desc": "Organic multi-harmonic gentle wind sway on Rotation or Position",
+    "targets": ["rotation", "position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "speed", "label": "Wind Speed", "min": 0.2, "max": 5, "default": 1.1, "step": 0.1 },
+      { "name": "amp", "label": "Sway Amt", "min": 2, "max": 120, "default": 18, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "wind_sway"
+  },
+  {
+    "uid": "physics:Auto Bounce",
+    "cat": "physics",
+    "name": "Auto Bounce",
+    "desc": "Gravity floor bounce with exponential height decay",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Bounce Y", "min": 10, "max": 500, "default": 140, "step": 10 },
+      { "name": "freq", "label": "Bounces/s", "min": 0.5, "max": 8, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 0.5, "max": 10, "default": 2.8, "step": 0.1 }
+    ],
+    "animator_props": [],
+    "template": "auto_bounce"
+  },
+  {
+    "uid": "physics:Squash & Stretch",
+    "cat": "physics",
+    "name": "Squash & Stretch",
+    "desc": "Volume-preserving rubber elastic bounce proportional to layer Scale",
+    "targets": ["scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Squash %", "min": 5, "max": 80, "default": 32, "step": 2 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 3.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 0.5, "max": 10, "default": 3.8, "step": 0.1 }
+    ],
+    "animator_props": [],
+    "template": "squash_stretch"
+  },
+  {
+    "uid": "physics:Pendulum Swing",
+    "cat": "physics",
+    "name": "Pendulum Swing",
+    "desc": "Damped harmonic pendulum oscillation on Rotation",
+    "targets": ["rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Angle", "min": 5, "max": 120, "default": 38, "step": 2 },
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 6, "default": 1.6, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 0, "max": 8, "default": 1.8, "step": 0.1 }
+    ],
+    "animator_props": [],
+    "template": "pendulum_swing"
+  },
+  {
+    "uid": "physics:Elastic Overshoot",
+    "cat": "physics",
+    "name": "Elastic Overshoot",
+    "desc": "Damped spring arrival from offset to resting value",
+    "targets": ["position", "rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Offset", "min": -500, "max": 500, "default": -140, "step": 10 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 10, "default": 3.0, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.2, "step": 0.1 }
+    ],
+    "animator_props": [],
+    "template": "elastic_overshoot"
+  },
+  {
+    "uid": "physics:Arrive & Settle",
+    "cat": "physics",
+    "name": "Arrive & Settle",
+    "desc": "Fast cubic arrival followed by crisp micro-rebound settle",
+    "targets": ["position", "scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Travel", "min": -600, "max": 600, "default": -220, "step": 10 },
+      { "name": "overshoot", "label": "Settle %", "min": 5, "max": 60, "default": 18, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "arrive_settle"
+  },
+  {
+    "uid": "physics:Whip & Settle",
+    "cat": "physics",
+    "name": "Whip & Settle",
+    "desc": "Whip-snap motion with sharp directional overshoot",
+    "targets": ["rotation", "position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Whip Amt", "min": -360, "max": 360, "default": 90, "step": 5 },
+      { "name": "freq", "label": "Snap Freq", "min": 1, "max": 10, "default": 4.0, "step": 0.2 }
+    ],
+    "animator_props": [],
+    "template": "whip_settle"
+  },
+  {
+    "uid": "physics:Anticipation",
+    "cat": "physics",
+    "name": "Anticipation",
+    "desc": "Classic windup pullback before snapping into target state",
+    "targets": ["position", "rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Distance", "min": -500, "max": 500, "default": 180, "step": 10 },
+      { "name": "pullback", "label": "Pullback %", "min": 10, "max": 60, "default": 28, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "anticipation"
+  },
+  {
+    "uid": "physics:Key Bounce",
+    "cat": "physics",
+    "name": "Key Bounce",
+    "desc": "Adds automatic inertial spring bounce after existing AE keyframes",
+    "targets": ["position", "scale", "rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "amp", "label": "Strength %", "min": 1, "max": 30, "default": 8, "step": 1 },
+      { "name": "freq", "label": "Frequency", "min": 0.5, "max": 8, "default": 2.5, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 4.5, "step": 0.2 }
+    ],
+    "animator_props": [],
+    "template": "inertial_key_bounce"
+  },
+  {
+    "uid": "transform:Pop In",
+    "cat": "transform",
+    "name": "Pop In",
+    "desc": "Snappy 0% to 100% scale pop with elastic overshoot settle",
+    "targets": ["scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "overshoot", "label": "Overshoot %", "min": 5, "max": 80, "default": 28, "step": 2 },
+      { "name": "freq", "label": "Frequency", "min": 1, "max": 8, "default": 3, "step": 0.1 },
+      { "name": "decay", "label": "Decay", "min": 1, "max": 12, "default": 5.5, "step": 0.2 }
+    ],
+    "animator_props": [],
+    "template": "pop_in"
+  },
+  {
+    "uid": "transform:Heartbeat",
+    "cat": "transform",
+    "name": "Heartbeat",
+    "desc": "Double-pulse cardiac scale beat synced to BPM",
+    "targets": ["scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "bpm", "label": "BPM", "min": 30, "max": 180, "default": 75, "step": 5 },
+      { "name": "amp", "label": "Pulse %", "min": 5, "max": 60, "default": 22, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "heartbeat"
+  },
+  {
+    "uid": "transform:Spin Loop",
+    "cat": "transform",
+    "name": "Spin Loop",
+    "desc": "Smooth continuous rotation at constant degrees per second",
+    "targets": ["rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "speed", "label": "Deg / Sec", "min": -720, "max": 720, "default": 120, "step": 10 }
+    ],
+    "animator_props": [],
+    "template": "spin_loop"
+  },
+  {
+    "uid": "transform:Orbit Path",
+    "cat": "transform",
+    "name": "Orbit Path",
+    "desc": "Smooth circular orbital motion around anchor position",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "radius", "label": "Radius px", "min": 10, "max": 400, "default": 90, "step": 5 },
+      { "name": "speed", "label": "Speed Hz", "min": 0.1, "max": 5, "default": 0.8, "step": 0.1 }
+    ],
+    "animator_props": [],
+    "template": "orbit_path"
+  },
+  {
+    "uid": "transform:Figure 8 Path",
+    "cat": "transform",
+    "name": "Figure 8 Path",
+    "desc": "Smooth Lissajous infinity figure-8 motion path",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "radius", "label": "Radius px", "min": 10, "max": 400, "default": 110, "step": 5 },
+      { "name": "speed", "label": "Speed Hz", "min": 0.1, "max": 5, "default": 0.7, "step": 0.1 }
+    ],
+    "animator_props": [],
+    "template": "figure8_path"
+  },
+  {
+    "uid": "transform:Breathing",
+    "cat": "transform",
+    "name": "Breathing",
+    "desc": "Calm organic inhale-exhale motion on Scale or Position",
+    "targets": ["scale", "position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "rate", "label": "Rate Hz", "min": 0.1, "max": 3, "default": 0.5, "step": 0.1 },
+      { "name": "amount", "label": "Depth %", "min": 2, "max": 40, "default": 12, "step": 1 }
+    ],
+    "animator_props": [],
+    "template": "breathing"
+  },
+  {
+    "uid": "transform:Scale Pulse",
+    "cat": "transform",
+    "name": "Scale Pulse",
+    "desc": "Punchy rhythmic beat pulse proportional to layer Scale",
+    "targets": ["scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Pulse Hz", "min": 0.3, "max": 8, "default": 1.6, "step": 0.1 },
+      { "name": "amp", "label": "Punch %", "min": 4, "max": 60, "default": 18, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "scale_pulse"
+  },
+  {
+    "uid": "transform:Jelly Loop",
+    "cat": "transform",
+    "name": "Jelly Loop",
+    "desc": "Continuous volume-preserving squash & stretch wobble",
+    "targets": ["scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.4, "max": 8, "default": 2.2, "step": 0.1 },
+      { "name": "amp", "label": "Wobble %", "min": 4, "max": 50, "default": 18, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "jelly_loop"
+  },
+  {
+    "uid": "effects:Smooth Opacity",
+    "cat": "effects",
+    "name": "Smooth Opacity",
+    "desc": "Clean eased opacity fade-in (Intro) or fade-out (Outro)",
+    "targets": ["opacity"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "easePower", "label": "Ease Power", "min": 1, "max": 5, "default": 2, "step": 0.5 }
+    ],
+    "animator_props": [],
+    "template": "smooth_opacity"
+  },
+  {
+    "uid": "effects:Auto Fade",
+    "cat": "effects",
+    "name": "Auto Fade",
+    "desc": "Automatic smooth fade-in at layer start and fade-out at layer end",
+    "targets": ["opacity"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "fadePct", "label": "Fade Span %", "min": 5, "max": 45, "default": 25, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "auto_fade"
+  },
+  {
+    "uid": "effects:Pulse Wave",
+    "cat": "effects",
+    "name": "Pulse Wave",
+    "desc": "Smooth sinusoidal pulse on Opacity, Scale, or Rotation",
+    "targets": ["opacity", "scale", "rotation"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 8, "default": 1.5, "step": 0.1 },
+      { "name": "amp", "label": "Amplitude", "min": 5, "max": 100, "default": 35, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "pulse_wave"
+  },
+  {
+    "uid": "effects:Square Wave",
+    "cat": "effects",
+    "name": "Square Wave",
+    "desc": "Crisp binary square oscillation with adjustable Duty Cycle",
+    "targets": ["rotation", "opacity", "scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 10, "default": 2.0, "step": 0.2 },
+      { "name": "amp", "label": "Amplitude", "min": 5, "max": 100, "default": 30, "step": 5 },
+      { "name": "duty", "label": "Duty %", "min": 10, "max": 90, "default": 50, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "square_wave"
+  },
+  {
+    "uid": "effects:Triangle Wave",
+    "cat": "effects",
+    "name": "Triangle Wave",
+    "desc": "Linear zig-zag ping-pong oscillation across active targets",
+    "targets": ["rotation", "position", "opacity"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 8, "default": 1.5, "step": 0.1 },
+      { "name": "amp", "label": "Amplitude", "min": 5, "max": 180, "default": 35, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "triangle_wave"
+  },
+  {
+    "uid": "effects:Sawtooth Wave",
+    "cat": "effects",
+    "name": "Sawtooth Wave",
+    "desc": "Linear ramp rising steadily then snapping back instantly",
+    "targets": ["rotation", "position", "opacity"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Frequency", "min": 0.2, "max": 8, "default": 1.5, "step": 0.1 },
+      { "name": "amp", "label": "Amplitude", "min": 5, "max": 180, "default": 45, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "sawtooth_wave"
+  },
+  {
+    "uid": "glitch:Glitch Snap",
+    "cat": "glitch",
+    "name": "Glitch Snap",
+    "desc": "Posterized digital glitch bursts with instant snap-back",
+    "targets": ["position", "rotation", "scale"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "intensity", "label": "Intensity", "min": 5, "max": 200, "default": 40, "step": 5 },
+      { "name": "fps", "label": "Glitch FPS", "min": 4, "max": 30, "default": 14, "step": 1 }
+    ],
+    "animator_props": [],
+    "template": "glitch_snap"
+  },
+  {
+    "uid": "glitch:Strobe Flicker",
+    "cat": "glitch",
+    "name": "Strobe Flicker",
+    "desc": "Sharp deterministic opacity strobe between full and Min Opacity",
+    "targets": ["opacity"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "freq", "label": "Flicker Hz", "min": 2, "max": 30, "default": 12, "step": 1 },
+      { "name": "minOp", "label": "Min Opac %", "min": 0, "max": 80, "default": 15, "step": 5 }
+    ],
+    "animator_props": [],
+    "template": "strobe_flicker"
+  },
+  {
+    "uid": "glitch:Signal Noise",
+    "cat": "glitch",
+    "name": "Signal Noise",
+    "desc": "Frantic CRT broadcast signal interference jitter",
+    "targets": ["position", "opacity"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "intensity", "label": "Noise Amt", "min": 4, "max": 150, "default": 28, "step": 2 },
+      { "name": "fps", "label": "Noise FPS", "min": 6, "max": 60, "default": 24, "step": 2 }
+    ],
+    "animator_props": [],
+    "template": "signal_noise"
+  },
+  {
+    "uid": "glitch:Heat Shimmer",
+    "cat": "glitch",
+    "name": "Heat Shimmer",
+    "desc": "Fast dual-frequency atmospheric heat haze vibration",
+    "targets": ["position"],
+    "blend_mode": null,
+    "order_mode": "forward",
+    "params": [
+      { "name": "intensity", "label": "Shimmer px", "min": 2, "max": 80, "default": 12, "step": 1 },
+      { "name": "speed", "label": "Speed Hz", "min": 2, "max": 30, "default": 14, "step": 1 }
+    ],
+    "animator_props": [],
+    "template": "heat_shimmer"
+  }
+]

@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+
+# Node & UI build outputs
+/ui/node_modules/
+/ui/dist/
+
+# Release packages & compiled binaries (published via GitHub Releases)
+/dist/
+/cep/bin/
+*.exe
+*.old
+*.pdb
+*.rar
+*.zip
+
+# Local CEP debug config & OS junk
+/cep/.debug
+Thumbs.db
+.DS_Store
