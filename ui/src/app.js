@@ -536,6 +536,11 @@
     inputParamSet: $("input-param-set"),
     btnParamImportSet: $("btn-param-import-set"),
     paramStatusLine: $("param-status-line"),
+    btnParamSave: $("btn-param-save"),
+    paramSaveForm: $("param-save-form"),
+    inputParamSaveName: $("input-param-save-name"),
+    btnParamSaveConfirm: $("btn-param-save-confirm"),
+    btnParamSaveCancel: $("btn-param-save-cancel"),
     btnParamReset: $("btn-param-reset"),
     paramGraphSlot: $("param-graph-slot"),
     paramGraphBox: $("param-graph-box"),
@@ -1539,22 +1544,51 @@
   function renderParamWidePresets() {
     if (!el.widePresetGrid) return;
     const q = (appState.search || "").trim().toLowerCase();
-    const list = q ? PARAM_PRESETS.filter((p) => p.name.toLowerCase().includes(q) || p.kind.includes(q)) : PARAM_PRESETS;
-    const html = list.length
-      ? list
-        .map((p) => {
-          const sel = p.id === appState.selectedParamPresetId;
-          return `
-            <div data-param-preset-id="${p.id}" title="${escapeHtml(p.name)}" class="preset-card relative flex h-full w-full cursor-pointer flex-col items-center justify-between rounded-[4px] px-1 pt-1.5 pb-1 transition ${sel ? "border border-[var(--gf-accent)] bg-[var(--gf-accent-soft)]" : "gf-glass-inset hover:border-white/30"
-            }">
-              <span class="absolute left-1 top-1 h-[4px] w-[4px] rounded-full" style="background:${p.accent}"></span>
-              ${paramThumbSvg(p)}
-              <div class="preset-name w-full truncate text-center text-[7.5px] leading-tight ${sel ? "font-semibold text-white" : "text-[#CBD5E1]"}">${escapeHtml(p.name)}</div>
-            </div>`;
-        })
-        .join("")
+    const savedParam = (appState.snapshot?.presets || [])
+      .filter((p) => p && p.parametric)
+      .filter((p) => !q || p.name.toLowerCase().includes(q) || (p.tag || "").toLowerCase().includes(q) || (p.parametric.kind || "").includes(q));
+    const builtinList = q
+      ? PARAM_PRESETS.filter((p) => p.name.toLowerCase().includes(q) || p.kind.includes(q))
+      : PARAM_PRESETS;
+
+    const savedHtml = savedParam
+      .map((p) => {
+        const sel = !appState.selectedParamPresetId && p.id === appState.selectedPresetId;
+        return `
+          <div data-preset-id="${p.id}" title="${escapeHtml(p.name)} (${escapeHtml(p.tag || "Parametric")})&#10;Right-Click: Options" class="preset-card group relative flex h-full w-full cursor-pointer flex-col items-center justify-between rounded-[4px] px-1 pt-1.5 pb-1 transition ${sel ? "border border-[var(--gf-accent)] bg-[var(--gf-accent-soft)]" : "gf-glass-inset hover:border-white/30"
+          }">
+            <span class="absolute left-1 top-1 h-[4px] w-[4px] rounded-full" style="background:${p.accent_hex}"></span>
+            <button data-fav-id="${p.id}" aria-label="Toggle favorite ${escapeHtml(p.name)}" class="absolute right-1 top-1 cursor-pointer ${p.is_favorite ? "text-[#F5B82E]" : "text-white/25 group-hover:text-white/65"
+          }" title="Toggle Favorite">
+              <svg viewBox="0 0 12 12" class="h-[8px] w-[8px]" fill="currentColor"><path d="M6 1 L7.4 4 L10.7 4.5 L8.3 6.8 L8.9 10.1 L6 8.5 L3.1 10.1 L3.7 6.8 L1.3 4.5 L4.6 4 Z"/></svg>
+            </button>
+            ${!p.is_builtin
+            ? `<button data-del-id="${p.id}" aria-label="Delete preset ${escapeHtml(p.name)}" class="absolute right-1 bottom-2.5 hidden cursor-pointer text-[9px] leading-none text-[#EF4444] group-hover:block" title="Delete Custom Preset">×</button>`
+            : ""
+          }
+            ${presetThumbSvg(p)}
+            <div class="preset-name w-full truncate text-center text-[7.5px] leading-tight ${sel ? "font-semibold text-white" : "text-[#CBD5E1]"}">${escapeHtml(p.name)}</div>
+          </div>`;
+      })
+      .join("");
+
+    const builtinHtml = builtinList
+      .map((p) => {
+        const sel = p.id === appState.selectedParamPresetId;
+        return `
+          <div data-param-preset-id="${p.id}" title="${escapeHtml(p.name)}" class="preset-card relative flex h-full w-full cursor-pointer flex-col items-center justify-between rounded-[4px] px-1 pt-1.5 pb-1 transition ${sel ? "border border-[var(--gf-accent)] bg-[var(--gf-accent-soft)]" : "gf-glass-inset hover:border-white/30"
+          }">
+            <span class="absolute left-1 top-1 h-[4px] w-[4px] rounded-full" style="background:${p.accent}"></span>
+            ${paramThumbSvg(p)}
+            <div class="preset-name w-full truncate text-center text-[7.5px] leading-tight ${sel ? "font-semibold text-white" : "text-[#CBD5E1]"}">${escapeHtml(p.name)}</div>
+          </div>`;
+      })
+      .join("");
+
+    const html = savedHtml + builtinHtml;
+    el.widePresetGrid.innerHTML = html
+      ? html
       : `<div class="col-span-full flex flex-col items-center justify-center py-6 text-center"><span class="mb-1.5 text-[9.5px] text-[#94A3B8]">No presets match this filter.</span><button data-clear-filter="1" class="cursor-pointer rounded-[3px] border border-white/15 px-2 py-0.5 text-[8.5px] text-[#38BDF8] hover:border-[#38BDF8]">Reset filter</button></div>`;
-    el.widePresetGrid.innerHTML = html;
   }
 
   function renderPresetContainers(presets, activeId, useStagger = false) {
@@ -3333,6 +3367,72 @@
       el.inputNewPresetName.focus();
     });
 
+    // Quick Save Star on Parametric Page (saves active Elastic/Bounce/Wave/Ripple/Steps inline)
+    const closeParamSaveForm = () => {
+      if (!el.paramSaveForm) return;
+      el.paramSaveForm.classList.add("hidden");
+      el.paramSaveForm.classList.remove("flex");
+    };
+    const commitParamSave = async () => {
+      if (!el.inputParamSaveName) return;
+      try {
+        const res = await rust.call("presets.add", "POST", "/api/presets/add", {
+          name: el.inputParamSaveName.value,
+          kind: "parametric",
+        });
+        el.inputParamSaveName.value = "";
+        closeParamSaveForm();
+        appState.selectedParamPresetId = null;
+        applySnapshot(res.snapshot);
+        renderParamWidePresets();
+        setStatus(`Saved parametric preset "${res.created.name}"`);
+        if (el.paramStatusLine) {
+          const prev = el.paramStatusLine.textContent;
+          el.paramStatusLine.textContent = `Saved preset "${res.created.name}"`;
+          el.paramStatusLine.style.color = "#5CE052";
+          setTimeout(() => {
+            if (el.paramStatusLine) {
+              el.paramStatusLine.style.color = "";
+              if (appState.snapshot && appState.snapshot.parametric) {
+                el.paramStatusLine.textContent = formatParamSetString(appState.snapshot.parametric);
+              } else {
+                el.paramStatusLine.textContent = prev;
+              }
+            }
+          }, 2200);
+        }
+      } catch (err) {
+        setStatus(err.message || "Failed saving parametric preset", true);
+      }
+    };
+    if (el.btnParamSave && el.paramSaveForm && el.inputParamSaveName) {
+      el.btnParamSave.addEventListener("click", () => {
+        const willOpen = el.paramSaveForm.classList.contains("hidden");
+        el.paramSaveForm.classList.toggle("hidden", !willOpen);
+        el.paramSaveForm.classList.toggle("flex", willOpen);
+        if (willOpen) {
+          const pm = appState.snapshot && appState.snapshot.parametric;
+          const kindTitle = pm && pm.kind ? pm.kind.charAt(0).toUpperCase() + pm.kind.slice(1) : "Parametric";
+          const dirTitle = pm && pm.direction === "in" ? "In" : pm && pm.direction === "inout" ? "I/O" : "Out";
+          el.inputParamSaveName.value = `${kindTitle} ${dirTitle}`;
+          el.inputParamSaveName.focus();
+          el.inputParamSaveName.select();
+        }
+      });
+    }
+    if (el.btnParamSaveCancel) el.btnParamSaveCancel.addEventListener("click", closeParamSaveForm);
+    if (el.btnParamSaveConfirm) el.btnParamSaveConfirm.addEventListener("click", commitParamSave);
+    if (el.inputParamSaveName) {
+      el.inputParamSaveName.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitParamSave();
+        } else if (e.key === "Escape") {
+          closeParamSaveForm();
+        }
+      });
+    }
+
     // Presets Page Events
     el.btnAddPresetOpen.addEventListener("click", () => {
       const willOpen = el.addPresetForm.classList.contains("hidden");
@@ -3456,12 +3556,14 @@
         const presetId = card.dataset.presetId;
         const clickedPreset = (appState.snapshot?.presets || []).find((p) => p.id === presetId);
         const modDir = directionFromModifiers(e);
+        appState.selectedParamPresetId = null;
         const snap = await rust.call("presets.apply", "POST", "/api/presets/apply", {
           id: presetId,
         });
         applySnapshot(snap, { animate: true });
         if (clickedPreset && clickedPreset.parametric) {
           switchPage("param");
+          renderParamWidePresets();
           if (snap.settings.auto_apply_preset) {
             await applyParametricToAfterEffects();
           } else {
@@ -3505,12 +3607,14 @@
       if (!card) return;
       const presetId = card.dataset.presetId;
       const clickedPreset = (appState.snapshot?.presets || []).find((p) => p.id === presetId);
+      appState.selectedParamPresetId = null;
       const snap = await rust.call("presets.apply", "POST", "/api/presets/apply", {
         id: presetId,
       });
       applySnapshot(snap, { animate: true });
       if (clickedPreset && clickedPreset.parametric) {
         switchPage("param");
+        renderParamWidePresets();
         await applyParametricToAfterEffects();
       } else {
         switchPage("curve");

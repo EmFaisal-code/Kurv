@@ -326,7 +326,7 @@ fn dispatch_rpc(
         }
         "POST:/api/presets/add" | "presets.add" => {
             let req: AddPresetReq = serde_json::from_value(params).map_err(bad_req)?;
-            let created = st.add_custom_preset(req.name);
+            let created = st.add_custom_preset(req.name, req.kind.as_deref());
             Ok(json!({
                 "created": created,
                 "snapshot": st.snapshot(PresetFilterTab::All, ""),

@@ -1291,6 +1291,16 @@
               </div>
             </div>
 
+            <!-- Inline Save Parametric Preset Form -->
+            <div id="param-save-form" class="gf-glass-card mb-1.5 hidden shrink-0 items-center rounded-[4px] p-1.5">
+              <input id="input-param-save-name" type="text" placeholder="Parametric preset name..."
+                class="gf-glass-inset mr-1 flex-1 min-w-0 rounded-[3px] px-1.5 py-1 text-[9.5px] text-white outline-none focus:border-[#2589FF]" />
+              <button id="btn-param-save-confirm" type="button"
+                class="gf-btn-primary mr-1 cursor-pointer rounded-[3px] px-2 py-1 text-[9px] font-semibold">Save</button>
+              <button id="btn-param-save-cancel" type="button" aria-label="Cancel"
+                class="cursor-pointer px-1.5 py-1 text-[10px] text-[#94A3B8] hover:text-white">×</button>
+            </div>
+
             <!-- Live Parametric Config Line (matches Curve css_string readout) -->
             <div id="param-status-line"
               class="gf-wide-hide font-mono-gf mb-1.5 cursor-pointer truncate px-0.5 text-[8.5px] text-[#94A3B8] hover:text-white transition"
@@ -1300,7 +1310,15 @@
 
             <!-- Output Mode & Apply Action Bar -->
             <div class="flex h-[32px] shrink-0 items-center">
-              <div class="gf-glass-inset mr-1.5 flex h-full w-[86px] shrink-0 overflow-hidden rounded-[4px] p-[1px]">
+              <button id="btn-param-save" type="button" aria-label="Save parametric preset"
+                class="gf-glass-card mr-1.5 flex h-full w-[28px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#F5B82E] hover:border-[#F5B82E]/60 transition"
+                title="Save active parametric curve as Preset">
+                <svg viewBox="0 0 16 16" class="h-[11px] w-[11px]" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M8 1.5 L9.9 5.5 L14.3 6.1 L11.1 9.2 L11.9 13.6 L8 11.5 L4.1 13.6 L4.9 9.2 L1.7 6.1 L6.1 5.5 Z" />
+                </svg>
+              </button>
+              <div class="gf-glass-inset mr-1.5 flex h-full w-[78px] shrink-0 overflow-hidden rounded-[4px] p-[1px]">
                 <button data-pout="expression"
                   class="pout-btn flex-1 cursor-pointer rounded-[3px] bg-white/15 text-[9px] font-semibold text-white transition"
                   title="Apply as live After Effects expression">Expr</button>
@@ -1313,7 +1331,7 @@
                 Apply Expr
               </button>
               <button id="btn-param-clear" aria-label="Clear expression and normalize"
-                class="gf-glass-inset flex h-full w-[30px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#F87171] hover:border-[#F87171]/60 hover:text-white transition"
+                class="gf-glass-inset flex h-full w-[28px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#F87171] hover:border-[#F87171]/60 hover:text-white transition"
                 title="Clear expression &amp; normalize keyframes">
                 <svg viewBox="0 0 12 12" class="h-[10px] w-[10px]" fill="none" stroke="currentColor" stroke-width="1.4"
                   stroke-linecap="round">

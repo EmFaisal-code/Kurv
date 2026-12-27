@@ -509,8 +509,11 @@ impl EngineState {
         true
     }
 
-    pub fn add_custom_preset(&mut self, name: String) -> PresetItem {
-        let item = if self.history.current().engine == CurveEngine::Custom {
+    pub fn add_custom_preset(&mut self, name: String, kind: Option<&str>) -> PresetItem {
+        let item = if kind == Some("parametric") {
+            let param = self.history.current().parametric.clone();
+            self.presets.add_parametric(name, param)
+        } else if self.history.current().engine == CurveEngine::Custom {
             let custom = self.history.current().custom.clone();
             self.presets.add_custom_curve(name, custom)
         } else {
@@ -918,6 +921,8 @@ pub struct PresetQuery {
 #[derive(Debug, Deserialize)]
 pub struct AddPresetReq {
     pub name: String,
+    #[serde(default)]
+    pub kind: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]

@@ -6,7 +6,7 @@ use serde_json::Value;
 
 use crate::bezier::CubicBezier;
 use crate::custom::{CustomCurve, CustomNode, CustomSegment};
-use crate::parametric::{ElasticParams, ParametricConfig, ParametricKind};
+use crate::parametric::{ElasticParams, ParamDirection, ParametricConfig, ParametricKind};
 
 /// Filter tabs supported by the scrollable Preset Library page.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -197,6 +197,49 @@ impl PresetStore {
             bezier: first_bezier,
             custom: Some(custom),
             parametric: None,
+            is_builtin: false,
+            is_favorite: true,
+        };
+        self.items.insert(0, item.clone());
+        item
+    }
+
+    /// Adds a custom user preset generated from a `ParametricConfig` (Elastic, Bounce, Wave, Ripple, Steps).
+    pub fn add_parametric(&mut self, name: String, parametric: ParametricConfig) -> PresetItem {
+        let pm = parametric.sanitized();
+        let (kind_lbl, accent_hex) = match pm.kind {
+            ParametricKind::Elastic => ("Elastic", "#38BDF8"),
+            ParametricKind::Bounce => ("Bounce", "#F5B82E"),
+            ParametricKind::Wave => ("Wave", "#F43F5E"),
+            ParametricKind::Ripple => ("Ripple", "#C084FC"),
+            ParametricKind::Steps => ("Steps", "#5CE052"),
+        };
+        let dir_lbl = match pm.direction {
+            ParamDirection::Out => "Out",
+            ParamDirection::In => "In",
+            ParamDirection::InOut => "I/O",
+        };
+        let clean_name = if name.trim().is_empty() {
+            let n = self
+                .items
+                .iter()
+                .filter(|i| !i.is_builtin && i.parametric.is_some())
+                .count()
+                + 1;
+            format!("{kind_lbl} {dir_lbl} {n}")
+        } else {
+            name.trim().to_string()
+        };
+        let id = self.unique_usr_id(&clean_name);
+        let item = PresetItem {
+            id,
+            name: clean_name,
+            tag: format!("{kind_lbl} · {dir_lbl}"),
+            accent_hex: accent_hex.to_string(),
+            category: Some("Parametric".to_string()),
+            bezier: CubicBezier::clamped(0.42, 0.0, 0.58, 1.0),
+            custom: None,
+            parametric: Some(pm),
             is_builtin: false,
             is_favorite: true,
         };
@@ -717,6 +760,32 @@ mod tests {
         let c_after = reloaded.items.iter().find(|p| p.id == custom.id).unwrap();
         assert_eq!(b_after.accent_hex, "#EF4444");
         assert_eq!(c_after.accent_hex, "#38BDF8");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn add_parametric_preset_persists_and_loads() {
+        let dir = std::env::temp_dir().join("kurv_test_param_preset");
+        let _ = fs::remove_dir_all(&dir);
+        let path = dir.join("presets.json");
+
+        let mut store = PresetStore::default();
+        let mut cfg = ParametricConfig::default();
+        cfg.kind = ParametricKind::Bounce;
+        cfg.direction = ParamDirection::InOut;
+        cfg.bounce.bounces = 5;
+        let saved = store.add_parametric("My Bounce".into(), cfg);
+        assert_eq!(saved.name, "My Bounce");
+        assert_eq!(saved.category.as_deref(), Some("Parametric"));
+        assert_eq!(saved.tag, "Bounce · I/O");
+        assert_eq!(saved.accent_hex, "#F5B82E");
+        assert!(saved.parametric.is_some());
+        assert!(!saved.is_builtin);
+        store.save(&path).unwrap();
+
+        let reloaded = PresetStore::load_or_default(&path);
+        let found = reloaded.items.iter().find(|p| p.id == saved.id).unwrap();
+        assert_eq!(found.parametric.as_ref().unwrap().bounce.bounces, 5);
         let _ = fs::remove_dir_all(&dir);
     }
 }
