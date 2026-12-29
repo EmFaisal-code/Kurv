@@ -78,6 +78,8 @@ $TopFiles = @("index.html", "app.js", "motion-lab.js", "rel-presets.js", "styles
 foreach ($f in $TopFiles) {
     Copy-Item -Force (Join-Path $CepDir $f) (Join-Path $StageExt $f)
 }
+Copy-Item -Force (Join-Path $ProjectRoot "LICENSE") (Join-Path $CepDir "LICENSE")
+Copy-Item -Force (Join-Path $ProjectRoot "LICENSE") (Join-Path $StageExt "LICENSE")
 Copy-Item -Force (Join-Path $CepDir "CSXS\manifest.xml") (Join-Path $StageExt "CSXS\manifest.xml")
 Copy-Item -Force (Join-Path $CepDir "host\index.jsx") (Join-Path $StageExt "host\index.jsx")
 Copy-Item -Force $DstServer (Join-Path $StageExt "bin\kurv-server.exe")

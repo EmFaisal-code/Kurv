@@ -22,5 +22,17 @@ Requirements: Rust toolchain (`cargo`) and Node.js (`npm`).
 .\scripts\link-ae.ps1
 
 # Full release build (Kurv-Setup.exe + Portable zip in dist/)
-.\scripts\build-release.ps1 -Version "1.0.0" -GitHubRepo "EmFaisal-code/Kurv"
+.\scripts\build-release.ps1 -Version "1.0.1" -GitHubRepo "EmFaisal-code/Kurv"
 ```
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+You may use, study, modify, and redistribute this software under the terms of
+the license. If you distribute a modified version or a work covered by the
+GPL, you must comply with its source-code, notice, and same-license
+requirements.
+
+See [LICENSE](./LICENSE) for the complete license text.
+
+Copyright (C) 2026 Em Faisal (EmEF), for the original portions of this project.

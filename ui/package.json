@@ -1,6 +1,7 @@
-﻿{
+{
   "name": "kurv-ui",
   "version": "1.0.1",
+  "license": "GPL-3.0-only",
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -c ./tailwind.config.cjs -i ./src/styles/main.css -o ./dist/styles.css --minify",

@@ -14,6 +14,7 @@ const REQUIRED_FILES: &[&str] = &[
     "styles.css",
     "csinterface-lite.js",
     "release.json",
+    "LICENSE",
 ];
 
 fn main() {

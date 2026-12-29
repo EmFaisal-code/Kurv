@@ -445,6 +445,7 @@ mod tests {
         assert!(files.iter().any(|f| f.rel_path == "bin/kurv-server.exe"));
         assert!(files.iter().any(|f| f.rel_path == "host/index.jsx"));
         assert!(files.iter().any(|f| f.rel_path == "release.json"));
+        assert!(files.iter().any(|f| f.rel_path == "LICENSE"));
         assert!(!files.iter().any(|f| f.rel_path.contains(".debug")));
         assert!(!files.iter().any(|f| f.rel_path.ends_with(".old")));
     }

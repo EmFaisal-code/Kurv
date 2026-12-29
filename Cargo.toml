@@ -1,4 +1,4 @@
-﻿[workspace]
+[workspace]
 resolver = "2"
 members = [
     "crates/kurv-core",
@@ -9,8 +9,8 @@ members = [
 [workspace.package]
 version = "1.0.1"
 edition = "2021"
-license = "MIT"
-authors = ["Kurv"]
+license = "GPL-3.0-only"
+authors = ["Em Faisal (EmEF)"]
 
 [workspace.dependencies]
 serde = { version = "1.0", features = ["derive"] }
